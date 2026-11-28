@@ -15,6 +15,7 @@ import arc.util.io.*;
 import mindustry.core.UI;
 import mindustry.entities.units.BuildPlan;
 import mindustry.gen.*;
+import mindustry.graphics.Layer;
 import mindustry.graphics.Pal;
 import mindustry.type.*;
 import mindustry.ui.*;
@@ -101,7 +102,8 @@ public class MutilCrafter extends Block {
 
     @Override
     public TextureRegion[] icons(){
-        return new TextureRegion[]{region};
+        return drawer.finalIcons(this);
+        //return new TextureRegion[]{region};
     }
 
     @Override
@@ -327,12 +329,13 @@ public class MutilCrafter extends Block {
         @Override
         public void draw(){
             super.draw();
-            drawer.draw(this);
 
+            drawer.draw(this);
             //新增 依据配方选择改变花纹  idx从0开始
             //String work = partName(idx);
             if(Core.atlas.has(partName(idx))){
                 Draw.rect(partName(idx), x, y);
+                Draw.z(Layer.block);
             }
         }
         public String partName(int index){

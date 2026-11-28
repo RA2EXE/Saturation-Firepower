@@ -8,6 +8,7 @@ import arc.struct.EnumSet;
 import arc.struct.Seq;
 import mindustry.content.*;
 import mindustry.entities.effect.*;
+import mindustry.graphics.Layer;
 import mindustry.graphics.Pal;
 import mindustry.type.*;
 import mindustry.world.Block;
@@ -287,7 +288,6 @@ public class SFspaceBlock {
                 new Formula(){{
                     inputs.add(
                     new ConsumeItems(with(Items.silicon,2, Items.titanium,2)),
-                    new ConsumeLiquids(LiquidStack.with(Liquids.water,1,Liquids.slag,1)),
                     new ConsumePower(3f,0,false)
                     );
                     outputItems = Seq.with(new ItemStack(SFItems.siliSteel,3));
@@ -307,7 +307,7 @@ public class SFspaceBlock {
                     inputs.add(
                     new ConsumeItems(with(Items.scrap, 3)),
                     new ConsumePower(6f,0,false),
-                    new ConsumeLiquids(LiquidStack.with(Liquids.water, 20/60f))
+                    new ConsumeLiquid(Liquids.water, 20/60f)
                     );
                     //outputLiquids = Seq.with(new LiquidStack(Liquids.slag,0.6f));
                     outputItems = Seq.with(new ItemStack(SFItems.crystalGallium,1));
@@ -316,18 +316,17 @@ public class SFspaceBlock {
                 }}
             );
 
-            lightLiquid = Liquids.slag;
             drawer = new DrawMulti(
                     new DrawRegion("-bottom"),
-                    new DrawLiquidRegion(Liquids.slag){{drawLiquidLight = true;}},
+                    new DrawLiquidTile(Liquids.water),
                     new DrawDefault(),
-                    new DrawWarmupRegion()
+                    new DrawGlowRegion(){{layer = Layer.block + 0.01f;}}
             );
         }};
         irradiatedRefiner = new GenericCrafter("irradiated-refiner"){{
             size = 2;
             health = 500;
-            requirements(Category.crafting, with(Items.lead,30, SFItems.chromium,30));
+            requirements(Category.crafting, with(Items.graphite,30, SFItems.chromium,30));
             hasPower = false;
             hasItems = hasLiquids = true;
             itemCapacity = 20;
@@ -503,7 +502,7 @@ public class SFspaceBlock {
                     new Formula(){{
                         inputs.add(
                                 new ConsumeItems(with(SFItems.crystalGallium,12)),
-                                new ConsumeLiquids(LiquidStack.with(Liquids.nitrogen,12/60f)),
+                                new ConsumeLiquid(Liquids.nitrogen,12/60f),
                                 new ConsumePower(12f,0,false)
                         );
                         outputItems = Seq.with(new ItemStack(SFItems.lens,12));
