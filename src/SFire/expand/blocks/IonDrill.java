@@ -273,8 +273,6 @@ public class IonDrill extends BeamDrill{
                 }
             }
 
-            Draw.rect(topRegion, x, y);
-
             if(glowRegion.found()){
                 Draw.z(Layer.blockAdditive);
                 Draw.blend(Blending.additive);
@@ -283,6 +281,7 @@ public class IonDrill extends BeamDrill{
                 Draw.blend();
                 Draw.color();
             }
+            Draw.rect(topRegion, x, y);
 
             Draw.blend();
             Draw.reset();

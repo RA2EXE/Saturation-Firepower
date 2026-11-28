@@ -11,10 +11,8 @@ import mindustry.type.*;
 import mindustry.world.Block;
 import mindustry.world.blocks.distribution.*;
 import mindustry.world.blocks.liquid.*;
-import mindustry.world.blocks.power.ConsumeGenerator;
-import mindustry.world.blocks.production.BeamDrill;
-import mindustry.world.blocks.production.GenericCrafter;
-import mindustry.world.blocks.production.WallCrafter;
+import mindustry.world.blocks.power.*;
+import mindustry.world.blocks.production.*;
 import mindustry.world.consumers.ConsumeLiquidFlammable;
 import mindustry.world.draw.*;
 import mindustry.world.meta.Attribute;
@@ -323,9 +321,9 @@ public class SFspaceBlock {
             rotate = true;
             invertFlip = true;
 
-            craftTime = 30;
-            consumeItem(SFItems.solidFuel, 1);
-            outputLiquids = LiquidStack.with(Liquids.water, 10/60f, SFLiquids.mixGas,3/60f);
+            craftTime = 90;
+            consumeItem(SFItems.solidFuel, 2);
+            outputLiquids = LiquidStack.with(Liquids.water, 20/60f, SFLiquids.mixGas,9/60f);
 
             regionRotated1 = 3;
             liquidOutputDirections = new int[]{1, 3};
