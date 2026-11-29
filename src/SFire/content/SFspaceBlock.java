@@ -8,6 +8,7 @@ import arc.struct.EnumSet;
 import arc.struct.Seq;
 import mindustry.content.*;
 import mindustry.entities.effect.*;
+import mindustry.gen.Sounds;
 import mindustry.graphics.Layer;
 import mindustry.graphics.Pal;
 import mindustry.type.*;
@@ -30,7 +31,7 @@ public class SFspaceBlock {
     tiDuct, tiRouter, tiUnloader,
     spBridge, spBridgeLong,
     tiConduit, tiLiquidRouter, tiLiquidJunction,
-    spLquidBridge, spLquidBridgeLong,
+    spLquidBridge, spLquidBridgeLong, gasTank,
     //drill大小离子钻、万向离子钻、墙钻
     ozoDrill, ionDrill, wallCrusher, metalCrusher,
     //crafter
@@ -155,6 +156,16 @@ public class SFspaceBlock {
             fadeIn = moveArrows = false;
             //((Conduit) tiConduit).bridgeReplacement = this;
         }};
+        gasTank = new GasTank("gas-tank"){{
+            health = 1200;
+            size = 2;
+            armor = 8;
+            requirements(Category.liquid, with(SFItems.siliSteel,50, Items.titanium,80));
+            liquidPadding = 6/4f;
+            liquidCapacity = 2500f;
+            squareSprite = false;
+            explosivenessScale = flammabilityScale = 1.25f;
+        }};
         //endregion
         //region power
         oxiGenerator = new ConsumeGenerator("oixden-generator"){{
@@ -225,7 +236,7 @@ public class SFspaceBlock {
             size = 3;
             health = 2000;
             itemCapacity = 80;
-            requirements(Category.production, with(Items.graphite,160, SFItems.waveSteel,160, SFItems.tayrAlloy,80, SFItems.nanoCore,100));
+            requirements(Category.production, with(Items.graphite,160, SFItems.waveSteel,160, SFItems.tayrAlloy,80, SFItems.lens,100));
 
             tier = 6;
             drillTime = 120f;
@@ -257,7 +268,7 @@ public class SFspaceBlock {
         metalCrusher = new BeamCrusher("metal-crusher"){{
             size = 3;
             health = 2000;
-            requirements(Category.production, with(Items.thorium,110, SFItems.waveSteel,80, SFItems.tayrAlloy,50, SFItems.crystalGallium,60));
+            requirements(Category.production, with(Items.thorium,110, SFItems.waveSteel,80, SFItems.tayrAlloy,50, SFItems.nanoCore,80));
             itemCapacity = 50;
             liquidCapacity = 50;
 
@@ -280,45 +291,45 @@ public class SFspaceBlock {
             size = 3;
             health = 600;
             requirements(Category.crafting, with(Items.lead,160, Items.titanium,80, Items.silicon,50));
-            hasPower = hasItems = hasLiquids = true;
             itemCapacity = 30;
             liquidCapacity = 100;
 
             formulas.add(
                 new Formula(){{
                     inputs.add(
-                    new ConsumeItems(with(Items.silicon,2, Items.titanium,2)),
+                    new ConsumeItems(with(Items.silicon,4, Items.titanium,4)),
                     new ConsumePower(3f,0,false)
                     );
-                    outputItems = Seq.with(new ItemStack(SFItems.siliSteel,3));
-                    craftTime = 80f;
+                    outputItems = Seq.with(new ItemStack(SFItems.siliSteel,6));
+                    craftTime = 2*80f;
                     craftEffect = new WrapEffect(Fx.smeltsmoke,outputItems.get(0).item.color);
                 }},
                 new Formula(){{
                     inputs.add(
-                    new ConsumeItems(with(Items.lead,2, SFItems.chromium,3)),
+                    new ConsumeItems(with(Items.lead,4, SFItems.chromium,6)),
                     new ConsumePower(3f,0,false)
                     );
-                    outputItems = Seq.with(new ItemStack(SFItems.waveSteel,4));
-                    craftTime = 70f;
+                    outputItems = Seq.with(new ItemStack(SFItems.waveSteel,8));
+                    craftTime = 2*70f;
                     craftEffect = new WrapEffect(Fx.smeltsmoke,outputItems.get(0).item.color);
                 }},
                 new Formula(){{
                     inputs.add(
-                    new ConsumeItems(with(Items.scrap, 3)),
+                    new ConsumeItems(with(Items.scrap, 9)),
                     new ConsumePower(6f,0,false),
                     new ConsumeLiquid(Liquids.water, 20/60f)
                     );
                     //outputLiquids = Seq.with(new LiquidStack(Liquids.slag,0.6f));
-                    outputItems = Seq.with(new ItemStack(SFItems.crystalGallium,1));
-                    craftTime = 15f;
+                    outputItems = Seq.with(new ItemStack(SFItems.crystalGallium,3));
+                    craftTime = 3*15f;
                     craftEffect = Fx.smeltsmoke;
                 }}
             );
 
-            drawer = new DrawMulti(
-                    new DrawRegion("-bottom"),
+            ambientSound = Sounds.loopHum;
+            drawer = new DrawMulti(new DrawRegion("-bottom"),
                     new DrawLiquidTile(Liquids.water),
+                    new DrawFlame(),
                     new DrawDefault(),
                     new DrawGlowRegion(){{layer = Layer.block + 0.01f;}}
             );
@@ -427,48 +438,60 @@ public class SFspaceBlock {
                     }}
             );
         }};
-        gravityAssembler = new MutilCrafter("gravity-assembler"){{
+        gravityAssembler = new MutilCrafter("zero-gravity-assembler"){  {
             size = 4;
             health = 1400;
             requirements(Category.crafting, with(SFItems.waveSteel,220, Items.silicon,150, SFItems.rubidium,100, SFItems.crystalGallium,150));
-            hasPower = hasItems = true;
+            hasLiquids = false;
             itemCapacity = 30;
 
             formulas.add(
                     new Formula(){{
                         inputs.add(
-                                new ConsumeItems(with(SFItems.rubidium,5, Items.silicon,5)),
+                                new ConsumeItems(with(SFItems.rubidium,6, Items.silicon,6)),
                                 new ConsumePower(9f,0,false)
                         );
-                        outputItems = Seq.with(new ItemStack(SFItems.nanoCore,10));
-                        craftTime = 240f;
+                        outputItems = Seq.with(new ItemStack(SFItems.nanoCore,12));
+                        craftTime = 5 * 60f;
                         craftEffect = new WrapEffect(Fx.smeltsmoke,outputItems.get(0).item.color);
                     }},
                     new Formula(){{
                         inputs.add(
-                                new ConsumeItems(with(SFItems.rubidium,2, SFItems.crystalGallium,2)),
+                                new ConsumeItems(with(SFItems.rubidium,2, SFItems.crystalGallium,3)),
                                 new ConsumePower(12f,0,false)
                         );
-                        outputItems = Seq.with(new ItemStack(SFItems.nanoCore,4));
-                        craftTime = 60f;
+                        outputItems = Seq.with(new ItemStack(SFItems.nanoCore,5));
+                        craftTime = 1.5f * 60f;
                         craftEffect = new WrapEffect(Fx.smeltsmoke,outputItems.get(0).item.color);
                     }},
                     new Formula(){{
                         inputs.add(
                                 new ConsumeItems(with(Items.titanium,12, SFItems.nanoCore,6, SFItems.discFabric,2)),
-                                new ConsumePower(3f,0,false)
+                                new ConsumePower(10f,0,false)
                         );
                         outputItems = Seq.with(new ItemStack(SFItems.memoryAlloy,5));
-                        craftTime = 90f;
+                        craftTime = 6 * 60f;
                         craftEffect = new WrapEffect(Fx.smeltsmoke,outputItems.get(0).item.color);
                     }}
+            );
+            ambientSound = Sounds.loopTech;
+            ambientSoundVolume = 0.03f;
+            drawer = new DrawMulti(
+                    new DrawPistons() {{
+                        sinMag = 3;
+                        sinScl = 5;
+                        sideOffset = 2;
+                        angleOffset = 45;
+                        lenOffset = 8;
+                        sides = 4;
+                    }},
+                    new DrawDefault()
             );
         }};
         ionPlanter = new MutilCrafter("ion-planter"){{
             size = 4;
             health = 1400;
             requirements(Category.crafting, with(Items.lead,300, Items.silicon,260, Items.thorium,180, SFItems.siliSteel,180));
-            hasPower = hasItems = true;
             itemCapacity = 50;
 
             formulas.add(
@@ -516,7 +539,6 @@ public class SFspaceBlock {
             health = 1400;
             requirements(Category.crafting, with(Items.graphite,360, SFItems.fermium,170, SFItems.waveSteel,260, SFItems.nanoCore,150));
             hasPower = false;
-            hasItems = true;
             itemCapacity = 60;
 
             formulas.add(
@@ -550,7 +572,7 @@ public class SFspaceBlock {
                     new Formula(){{
                         inputs.add(
                                 new ConsumeItems(with(Items.sand,24, SFItems.fermium,6)),
-                                new ConsumeLiquids(LiquidStack.with(Liquids.nitrogen,12/60f))
+                                new ConsumeLiquid(Liquids.nitrogen,12/60f)
                         );
                         outputItems = Seq.with(new ItemStack(SFItems.discFabric,8));
                         craftTime = 2.5f * 60f;

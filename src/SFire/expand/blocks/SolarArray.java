@@ -23,7 +23,7 @@ import static mindustry.Vars.state;
 public class SolarArray extends SolarGenerator {
     //相邻光伏板强化发电倍率
     public float nearbyEnchant = 1.5f / 8f;
-    public float maxBoost = 1 + nearbyEnchant * 8;
+    public float maxBoost = nearbyEnchant * 8;
 
     public final int timerUse = timers++;
     public boolean autotile = true;
@@ -48,8 +48,8 @@ public class SolarArray extends SolarGenerator {
     @Override
     public void setBars() {
         super.setBars();
-        addBar("boost", (SolarArrayBuild e) -> new Bar(
-                () -> Core.bundle.format("bar.boost", Strings.fixed((e.nowEnchant - 1) * 100, 0)),
+        addBar("efficiency", (SolarArrayBuild e) -> new Bar(
+                () -> Core.bundle.format("bar.efficiency", Strings.fixed((e.nowEnchant - 1) * 100, 0)),
                 () -> Pal.accent,
                 () -> (e.nowEnchant-1) / maxBoost
         ));
@@ -133,7 +133,7 @@ public class SolarArray extends SolarGenerator {
 
         public void refresh() {
             neighbors = countNeighbors();
-            nowEnchant = Math.min(1f + neighbors * nearbyEnchant, maxBoost);
+            nowEnchant = 1 + Math.min(neighbors * nearbyEnchant, maxBoost);
         }
 
         public int countNeighbors() {

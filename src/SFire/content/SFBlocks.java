@@ -1267,7 +1267,7 @@ public class SFBlocks {
             craftEffect = Fx.smeltsmoke;
             drawer = new DrawMulti(new DrawDefault(), new DrawFlame());
             ambientSound = Sounds.loopSmelter;
-            ambientSoundVolume = 0.28f;
+            ambientSoundVolume = 0.1f;
         }};
         surgeElesmelter = new GenericCrafter("surge-electric-smelter") {{
             size = 4;
@@ -1296,7 +1296,7 @@ public class SFBlocks {
                 flameColor = Pal.surge.cpy().a(0.5f);
             }});
             ambientSound = Sounds.loopSmelter;
-            ambientSoundVolume = 0.88f;
+            ambientSoundVolume = 0.3f;
         }};
         phaseActiver = new AttributeCrafter("phase-activer"){{
             size = 3;
@@ -1329,7 +1329,6 @@ public class SFBlocks {
             }};
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawWeave(), new DrawLiquidTile(Liquids.nitrogen), new DrawDefault());
             ambientSound = Sounds.loopTech;
-            ambientSoundVolume = 0.28f;
         }};
 
         silisteelSmelter = new GenericCrafter("silistell-smelter") {{
@@ -1344,7 +1343,6 @@ public class SFBlocks {
 
             craftEffect = Fx.smeltsmoke;
             ambientSound = Sounds.loopSmelter;
-            ambientSoundVolume = 0.3f;
             drawer = new DrawMulti(new DrawDefault(), new DrawFlame() {{
                 flameColor = Color.valueOf("E1E4C8");
             }});
@@ -1372,7 +1370,7 @@ public class SFBlocks {
                 colorTo = SFItems.siliSteel.color;
             }};
             ambientSound = Sounds.loopSmelter;
-            ambientSoundVolume = 0.65f;
+            ambientSoundVolume = 0.05f;
             drawer = new DrawMulti(new DrawDefault(), new DrawFlame() {{
                 flameColor = Color.valueOf("E1E4C8");
             }});
@@ -1406,7 +1404,7 @@ public class SFBlocks {
                 colorTo = SFItems.siliSteel.color.cpy().a(0.66f);
             }};
             ambientSound = Sounds.loopSmelter;
-            ambientSoundVolume = 0.88f;
+            ambientSoundVolume = 0.3f;
             drawer = new DrawMulti(new DrawDefault(), new DrawGlowRegion() {{
                 glowScale = 8;
                 alpha = 0.8f;
@@ -1641,8 +1639,7 @@ public class SFBlocks {
             consumePower(10f);
             consumeItems(with(Items.silicon, 3, SFItems.rubidium, 3));
 
-            ambientSound = Sounds.loopTech;
-            ambientSoundVolume = 0.3f;
+            ambientSound = Sounds.loopMachine;
             drawer = new DrawMulti(new DrawFlame() {{
                 flameColor = Color.valueOf("7CF389B6");
             }}, new DrawDefault(), new DrawFade() {{
@@ -1662,7 +1659,6 @@ public class SFBlocks {
             consumeItems(with(SFItems.crystalGallium,1, SFItems.rubidium,1));
 
             ambientSound = Sounds.loopTech;
-            ambientSoundVolume = 0.3f;
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawFade() {{
                 alpha = 0.99f;
                 scale = 1.13f;
@@ -1682,7 +1678,7 @@ public class SFBlocks {
             consumeLiquid(Liquids.nitrogen, 1 / 30f);
 
             ambientSound = Sounds.loopTech;
-            ambientSoundVolume = 0.3f;
+            ambientSoundVolume = 0.05f;
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawCrucibleFlame() {{
                 midColor = Color.valueOf("97A5F7");
                 flameColor = Color.valueOf("D1E4FF");
@@ -1721,7 +1717,6 @@ public class SFBlocks {
             consumeLiquid(SFLiquids.nanoFluid, 0.45f);
 
             ambientSound = Sounds.loopPulse;
-            ambientSoundVolume = 0.68f;
             updateEffect = new WaveEffect() {{
                 interp = Interp.circleOut;
                 lifetime = 50;
@@ -1811,7 +1806,6 @@ public class SFBlocks {
             consumeItems(with(SFItems.fermium, 1, SFItems.rareEarth, 3));
 
             ambientSound = Sounds.loopSmelter;
-            ambientSoundVolume = 0.5f;
             craftEffect = new ParticleEffect() {{
                 particles = 3;
                 sizeFrom = 2.25f;
@@ -1984,8 +1978,7 @@ public class SFBlocks {
                         rotateScl = 1.7f;
                     }},
                     new DrawDefault());
-            ambientSound = Sounds.loopSmelter;
-            ambientSoundVolume = 0.5f;
+            ambientSound = Sounds.loopDifferential;
         }};
         blastSiSmelter = new GenericCrafter("blast-silicon-smelter") {{
             size = 4;
@@ -2086,7 +2079,7 @@ public class SFBlocks {
             consumeLiquid(SFLiquids.nitratedOil, 0.9f);
 
             ambientSound = Sounds.loopGrind;
-            ambientSoundVolume = 0.13f;
+            ambientSoundVolume = 0.1f;
             drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawCultivator() {{
                 plantColor = Color.valueOf("36312D");
                 plantColorLight = Color.valueOf("7CF389A8");
@@ -2221,7 +2214,7 @@ public class SFBlocks {
                 colorFrom = colorTo = Color.valueOf("2CCDB1");
             }};
             ambientSound = Sounds.loopSmelter;
-            ambientSoundVolume = 0.3f;
+            ambientSoundVolume = 0.05f;
             drawer = new DrawMulti(new DrawDefault(), new DrawFlame() {{
                 flameColor = Color.valueOf("2CCDB1");
             }});
@@ -2262,7 +2255,7 @@ public class SFBlocks {
                 }};
             }};
             ambientSound = Sounds.loopSmelter;
-            ambientSoundVolume = 0.3f;
+            ambientSoundVolume = 0.5f;
             drawer = new DrawMulti(new DrawDefault(), new DrawFlame() {{
                 flameColor = Color.valueOf("2CCDB1");
             }});
@@ -2294,7 +2287,7 @@ public class SFBlocks {
                 }};
             }};
             ambientSound = Sounds.loopSmelter;
-            ambientSoundVolume = 0.3f;
+            ambientSoundVolume = 0.5f;
             drawer = new DrawMulti(new DrawDefault(), new DrawFlame() {{
                 flameColor = Color.valueOf("9B9DCF");
             }});
