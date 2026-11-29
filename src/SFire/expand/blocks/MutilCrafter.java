@@ -17,6 +17,7 @@ import mindustry.entities.units.BuildPlan;
 import mindustry.gen.*;
 import mindustry.graphics.Layer;
 import mindustry.graphics.Pal;
+import mindustry.logic.LAccess;
 import mindustry.type.*;
 import mindustry.ui.*;
 import mindustry.world.Block;
@@ -25,8 +26,8 @@ import mindustry.world.draw.*;
 import mindustry.world.meta.*;
 
 //第一版制作 @鸽子
-//第二版修改 @RAidea 遗留bug修复 可视化修正 txt修正 draw适配
-//TODO 逻辑适配
+//第二版修改 @RAidea 遗留bug修复 可视化修正 txt修正 draw适配 复制或蓝图config适配 逻辑config适配 建筑预览可视化修正
+
 
 public class MutilCrafter extends Block {
 
@@ -50,17 +51,23 @@ public class MutilCrafter extends Block {
         sync = true;
         drawArrow = false;
 
+        saveConfig = true;//F或者中键选取保留配置
+        unloadable = false;
+        //logicConfigurable = true;这也是滚木
+
         solid = true;
         flags = EnumSet.of(BlockFlag.factory);
 
         ambientSound = Sounds.loopMachine;
         ambientSoundVolume = 0.03f;
-        //配置器
+        //配置器    我以为你写的是能用的合着是 ？！滚木！？
         config(Integer.class, (MultipleCrafterBuild build, Integer value) -> build.idx = value);
     }
 
     @Override
     public void init() {
+        //还有一件事，init会先logicConfigurable = false再去检索可用config然后再true
+        //也就是说上面写了个滚木
         //警告：init并不生效，一定要手动定义这三条！！！
         /*formulas.each(formula -> {
             if(formula.inputs.contains(c -> c instanceof ConsumeItems)) hasItems = true;
@@ -103,6 +110,24 @@ public class MutilCrafter extends Block {
     @Override
     public void drawPlanRegion(BuildPlan plan, Eachable<BuildPlan> list){
         drawer.drawPlan(this, plan, list);
+    }
+
+    public String partName(int index){
+        return name + "-work-" + index;
+    }
+
+    public int planConfigIndex(BuildPlan plan){
+        if(formulas.isEmpty()) return 0;
+        int index = plan.config instanceof Integer value ? value : 0;
+        return Mathf.clamp(index, 0, formulas.size - 1);
+    }
+
+    @Override
+    public void drawPlanConfig(BuildPlan plan, Eachable<BuildPlan> list){
+        String work = partName(planConfigIndex(plan));
+        if(Core.atlas.has(work)){
+            Draw.rect(work, plan.drawx(), plan.drawy());
+        }
     }
 
     @Override
@@ -338,19 +363,17 @@ public class MutilCrafter extends Block {
         @Override
         public void draw(){
             super.draw();
-
             drawer.draw(this);
-            //新增 依据配方选择改变花纹  idx从0开始
+
+            //依据配方选择改变花纹  idx从0开始
             //String work = partName(idx);
             if(Core.atlas.has(partName(idx))){
                 Draw.rect(partName(idx), x, y);
                 Draw.z(Layer.block);
             }
         }
-        public String partName(int index){
-            return block.name + "-work-" + index;
-        }
 
+        //public String partName(int index){return block.name + "-work-" + index;}
 
         @Override
         public void drawLight(){
@@ -439,7 +462,16 @@ public class MutilCrafter extends Block {
 
         @Override @Nullable
         public Object config() {
-            return lastConfig;
+            return idx;//怎么用的是lastConfig
+        }
+        @Override
+        public void control(LAccess access, double value, double p2, double p3, double p4){
+            if(access == LAccess.config){
+                //configured会按idx的类型分发到config那边
+                configured(null, (int)value);
+                return;
+            }
+            super.control(access, value, p2, p3, p4);
         }
 
         @Override
