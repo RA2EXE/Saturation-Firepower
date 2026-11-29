@@ -7,8 +7,11 @@ import mindustry.entities.*;
 import mindustry.content.*;
 import mindustry.world.consumers.*;
 
+//第一版制作 @鸽子
+//第二版修改 @RAidea 修复空多态的[W]
+
 public class Formula {
-    public Seq<Consume> inputs = new Seq();
+    public Seq<Consume> inputs = new Seq<>();
     public @Nullable Seq<ItemStack> outputItems = null;
     public @Nullable Seq<LiquidStack> outputLiquids = null;
     
@@ -28,7 +31,7 @@ public class Formula {
     public Seq<ItemStack> inputItems() {
         if(!inputs.contains(consume -> consume instanceof ConsumeItems)) return null;
         
-        Seq<ItemStack> ret = new Seq();
+        Seq<ItemStack> ret = new Seq<>();
         for(var cons : inputs.select(input -> input instanceof ConsumeItems))
             for(var item : ((ConsumeItems)cons).items) ret.add(item);
         
@@ -39,7 +42,7 @@ public class Formula {
     public Seq<LiquidStack> inputLiquids() {
         if(!inputs.contains(consume -> consume instanceof ConsumeLiquidBase)) return null;
         
-        Seq<LiquidStack> ret = new Seq();
+        Seq<LiquidStack> ret = new Seq<>();
         for(var cons : inputs.select(input -> input instanceof ConsumeLiquid)) {
             var consl = (ConsumeLiquid)cons;
             ret.add(new LiquidStack(consl.liquid, consl.amount));

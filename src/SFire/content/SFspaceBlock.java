@@ -244,6 +244,7 @@ public class SFspaceBlock {
             consumeLiquid(Liquids.water, 0.3f);
             itemConsumer = consumeItem(SFItems.lens,1).boost();
             boostItemUseTime = 300f;
+            itemSpeedBoost = 0.75f;
             range = 8;
             itemRangeBoost = 5f;
 

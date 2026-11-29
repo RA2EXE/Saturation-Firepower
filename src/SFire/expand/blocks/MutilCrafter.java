@@ -25,11 +25,12 @@ import mindustry.world.draw.*;
 import mindustry.world.meta.*;
 
 //第一版制作 @鸽子
-//第二版修改 @RAidea
+//第二版修改 @RAidea 遗留bug修复 可视化修正 txt修正 draw适配
+//TODO 逻辑适配
 
 public class MutilCrafter extends Block {
 
-    public Seq<Formula> formulas = new Seq();
+    public Seq<Formula> formulas = new Seq<>();
 
     public boolean dumpExtraLiquid = true;
     public boolean ignoreLiquidFullness = false;
@@ -37,10 +38,13 @@ public class MutilCrafter extends Block {
     public DrawBlock drawer = new DrawDefault();
 
     //不是很明白为什么要这么搞
-    private static final Stat craftList = new Stat("craftlist", StatCat.crafting);
+    //private static final Stat craftList = new Stat("craftlist", StatCat.crafting);
 
     public MutilCrafter(String name){
         super(name);
+        //警告：init并不生效，一定要手动定义这三条！！！
+        hasPower = hasLiquids = hasItems = true;
+
         configurable = true;
         update = true;
         sync = true;
@@ -57,7 +61,8 @@ public class MutilCrafter extends Block {
 
     @Override
     public void init() {
-        formulas.each(formula -> {
+        //警告：init并不生效，一定要手动定义这三条！！！
+        /*formulas.each(formula -> {
             if(formula.inputs.contains(c -> c instanceof ConsumeItems)) hasItems = true;
             if(formula.inputs.contains(c -> c instanceof ConsumeLiquidBase)) hasLiquids = true;
             //if(formula.outputItems != null) outputsItem = true;
@@ -66,7 +71,7 @@ public class MutilCrafter extends Block {
                 consumesPower = true;
                 hasPower = true;
             }
-        });
+        });*/
 
         //耗电
         if(consumesPower && hasPower && whetherConsumesPower()) {
@@ -110,7 +115,7 @@ public class MutilCrafter extends Block {
     public void setStats() {
         super.setStats();
 
-        stats.add(craftList, table -> {
+        stats.add(new Stat("craftlist", StatCat.crafting), table -> {
             table.row();
 
             formulas.each(formula -> table.table(Styles.grayPanel, row -> {
@@ -216,8 +221,8 @@ public class MutilCrafter extends Block {
         public @Nullable Formula formula = null;
         public int idx = 0;
         public float progress = 0f;
-        public float warmup = 0f;
         public float totalProgress = 0f;
+        public float warmup = 0f;//只影响动画的开机速度
 
         public boolean validFormula() {return formula != null;}
 
@@ -282,6 +287,10 @@ public class MutilCrafter extends Block {
             }
 
             return super.getProgressIncrease(baseTime) * (dumpExtraLiquid ? Math.min(max, 1f) : scaling);
+        }
+        @Override
+        public float totalProgress(){//draw需要，合着绑这里了
+            return totalProgress;
         }
         //没绑draw也没有实际功能？？臭猫给绑滚木上了？
         public float warmupTarget() {return 1f;}
@@ -357,6 +366,17 @@ public class MutilCrafter extends Block {
         @Override
         public boolean shouldConsume(){
             if(!validFormula()) return false;
+
+            //effiency清空 要不然会一直跑draw
+            if(formula.inputItems() != null
+                    && !items.has(formula.inputItems().toArray(ItemStack.class))){
+                return false;
+            }
+            if(formula.inputLiquids() != null){
+                for(var stack : formula.inputLiquids()){
+                    if(liquids.get(stack.liquid) <= 0.001f) return false;
+                }
+            }
 
             var outputItems = formula.outputItems;
             if(outputItems != null){

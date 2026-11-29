@@ -22,7 +22,7 @@ public class IonDrill extends BeamDrill{
 
     //物品强化
     public float itemRangeBoost = 1f;
-    public float speedBoost = 0.8f;
+    public float itemSpeedBoost = 0.5f;
     public @Nullable Consume itemConsumer;
     public float boostItemUseTime = 120f;
 
@@ -47,7 +47,7 @@ public class IonDrill extends BeamDrill{
             stats.remove(Stat.booster);
             stats.add(Stat.booster, StatValues.itemBoosters(
                     "{0}" + StatUnit.timesSpeed.localized(),
-                    stats.timePeriod, speedBoost,
+                    stats.timePeriod, itemSpeedBoost,
                     itemRangeBoost * tilesize,
                     cons.items
                     )
@@ -104,21 +104,29 @@ public class IonDrill extends BeamDrill{
         public float boostingRange;
         public boolean multiple = false;
         public ObjectIntMap<Item> oreTypes = new ObjectIntMap<>();
+        public float lastDrillSpeed;
 
         @Override
         public void updateTile(){
-            //物品强化扫描半径变大
             warmup = Mathf.approachDelta(warmup, Mathf.num(efficiency > 0), 1f / 60f);
-
-            float nowSpeed = Mathf.lerp(1f, optionalBoostIntensity * speedBoost, 0.001f);
-            float drillTime = getDrillTime(lastItem);
 
             boolean itemValid = itemConsumer != null && itemConsumer.efficiency(this) > 0;
             boostingRange = range + (itemValid ? itemRangeBoost : 0f);
             updateFacing();
 
+            float nowSpeed = Mathf.lerp(1f, itemSpeedBoost, itemValid ? 1f : 0f);
+            float drillTime = getDrillTime(lastItem);
+
             boostWarmup = Mathf.lerpDelta(boostWarmup, nowSpeed, 0.1f);
-            lastDrillSpeed = (targets.size * nowSpeed * timeScale) / drillTime * efficiency;
+            //lastDrillSpeed = (targets.size * nowSpeed * timeScale) / drillTime * efficiency;
+
+            lastDrillSpeed = 0f;
+            for(var entry : oreTypes){
+                float typeTime = getDrillTime(entry.key);
+                if(typeTime > 0f){
+                    lastDrillSpeed += (entry.value / typeTime) * nowSpeed * timeScale * efficiency;
+                }
+            }
 
             time += edelta() * nowSpeed;
 
