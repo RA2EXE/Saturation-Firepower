@@ -555,7 +555,7 @@ public class SFspaceBlock {
             );
         }};
         spectrumWaver = new MutilCrafter("spectrum-waver"){{
-            size = 5;
+            size = 4;
             health = 1400;
             requirements(Category.crafting, with(Items.graphite,360, SFItems.fermium,170, SFItems.waveSteel,260, SFItems.nanoCore,150));
             hasPower = false;
@@ -564,7 +564,8 @@ public class SFspaceBlock {
             formulas.add(
                     new Formula(){{
                         inputs.add(
-                                new ConsumeItems(with(Items.sand,40))
+                                new ConsumeItems(with(Items.sand,40)),
+                                new ConsumeLiquid(Liquids.ozone,20 / 60f)
                         );
                         outputItems = Seq.with(new ItemStack(SFItems.discFabric,8));
                         craftTime = 6f * 60f;
@@ -616,6 +617,23 @@ public class SFspaceBlock {
                                     colorFrom = Color.valueOf("FFF1D2A8");
                                     colorTo = Color.valueOf("FFD197A8");
                                 }});
+                    }}
+            );
+            drawer = new DrawMulti(
+                    new DrawRegion("-bottom"),
+                    /*new DrawSpikes() {{
+                        rotateSpeed = 8;
+                        amount = 5;
+                        stroke = 0.8f;
+                        length = 8;
+                        radius = 1;
+                        color = SFColor.discLight;
+                    }},*/
+                    new DrawMultiWeave(),
+                    new DrawDefault(),
+                    new DrawGlowRegion(){{
+                        layer = Layer.block + 0.01f;
+                        color = SFColor.discLight.cpy().a(0.2f);
                     }}
             );
         }};
