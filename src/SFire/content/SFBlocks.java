@@ -12,21 +12,16 @@ import arc.math.geom.Vec2;
 import arc.struct.Seq;
 import arc.util.Tmp;
 import mindustry.content.*;
-import mindustry.entities.Effect;
+import mindustry.entities.*;
 import mindustry.entities.UnitSorts;
-import mindustry.entities.abilities.MoveEffectAbility;
+import mindustry.entities.abilities.*;
 import mindustry.entities.abilities.StatusFieldAbility;
 import mindustry.entities.bullet.*;
 import mindustry.entities.effect.*;
-import mindustry.entities.part.HaloPart;
-import mindustry.entities.part.RegionPart;
-import mindustry.entities.part.ShapePart;
+import mindustry.entities.part.*;
 import mindustry.entities.pattern.*;
 import mindustry.gen.*;
-import mindustry.graphics.CacheLayer;
-import mindustry.graphics.Drawf;
-import mindustry.graphics.Layer;
-import mindustry.graphics.Pal;
+import mindustry.graphics.*;
 import mindustry.type.*;
 import mindustry.type.unit.MissileUnitType;
 import mindustry.world.*;
@@ -76,6 +71,8 @@ public class SFBlocks {
 
     strontium, rubidium, fermium, chromium,
     darkScrap, darkCoal, darkTi, darkTh,
+    wallLead, wallTitanium, wallThorium,
+    wallStrontium, wallRubidium, wallChromium, wallFermium,
 
     //crafting
     crusher, largeMelter, sporeCompressor, flywheelCentrifuge,
@@ -1090,6 +1087,13 @@ public class SFBlocks {
         darkTi = new OreBlock("dark-titanium", Items.titanium);
         darkTh = new OreBlock("dark-thorium", Items.thorium);
 
+        wallLead = new OreBlock("wall-lead",Items.lead){{wallOre = true;}};
+        wallTitanium = new OreBlock("wall-titanium",Items.titanium){{wallOre = true;}};
+        wallThorium = new OreBlock("wall-thorium",Items.thorium){{wallOre = true;}};
+        wallStrontium = new OreBlock("wall-rubidium",SFItems.rubidium){{wallOre = true;}};
+        wallRubidium = new OreBlock("wall-fermium",SFItems.fermium){{wallOre = true;}};
+        wallChromium = new OreBlock("wall-chromium",SFItems.chromium){{wallOre = true;}};
+        wallFermium = new StaticWall("fission-core-ruin"){{itemDrop=SFItems.fermium;variants=2;}};
         //endregion
         //region crafting
         crusher = new GenericCrafter("crusher") {{

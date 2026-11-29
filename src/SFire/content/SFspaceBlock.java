@@ -439,7 +439,7 @@ public class SFspaceBlock {
                     }}
             );
         }};
-        gravityAssembler = new MutilCrafter("zero-gravity-assembler"){  {
+        gravityAssembler = new MutilCrafter("zero-gravity-assembler"){{
             size = 4;
             health = 1400;
             requirements(Category.crafting, with(SFItems.waveSteel,220, Items.silicon,150, SFItems.rubidium,100, SFItems.crystalGallium,150));
@@ -507,7 +507,7 @@ public class SFspaceBlock {
                     }},
                     new Formula(){{
                         inputs.add(
-                                new ConsumeItems(with(Items.titanium,10, SFItems.strontium,3)),
+                                new ConsumeItems(with(Items.lead,16, Items.titanium,10, Items.silicon,25, SFItems.strontium,6)),
                                 new ConsumePower(10f,0,false)
                         );
                         outputItems = Seq.with(new ItemStack(SFItems.tayrAlloy,8));
@@ -516,7 +516,7 @@ public class SFspaceBlock {
                     }},
                     new Formula(){{
                         inputs.add(
-                                new ConsumeItems(with(SFItems.chromium,8, SFItems.fermium,6)),
+                                new ConsumeItems(with(Items.lead,20, SFItems.chromium,12, SFItems.fermium,8)),
                                 new ConsumePower(12f,0,false)
                         );
                         outputItems = Seq.with(new ItemStack(SFItems.leipAlloy,8));
@@ -533,6 +533,25 @@ public class SFspaceBlock {
                         craftTime = 12 * 60f;
                         craftEffect = new WrapEffect(Fx.smeltsmoke,outputItems.get(0).item.color);
                     }}
+            );
+            drawer = new DrawMulti(
+                    new DrawRegion("-bottom"),
+                    new DrawLiquidTile(Liquids.nitrogen),
+                    new DrawCrucibleFlame() {{
+                            midColor = Color.valueOf("FEB380");
+                            flameColor = Color.valueOf("BC5452");
+                            flameRad = 4.5f;
+                            circleSpace = 3;
+                            circleStroke = 1f;
+                            flameRadiusScl = 16;
+                            flameRadiusMag = 3;
+                            particles = 33;
+                            particleLife = 130;
+                            particleRad = 16;
+                            particleSize = 2.68f;
+                            rotateScl = 0.6f;
+                        }},
+                    new DrawDefault()
             );
         }};
         spectrumWaver = new MutilCrafter("spectrum-waver"){{

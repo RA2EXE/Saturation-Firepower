@@ -276,7 +276,7 @@ public class IonDrill extends BeamDrill{
                 Draw.mixcol();
 
                 //if(Lod.l2 && Mathf.chance(0.035f * Time.delta)){
-                if(efficiency > 0 && Mathf.chance(0.035f * Time.delta)){
+                if(!state.isPaused() && efficiency > 0 && Mathf.chance(0.035f * Time.delta)){
                     Fx.unitMine.at(lx + Mathf.range(2f), ly + Mathf.range(2f), 0f, glowColor);
                 }
             }
