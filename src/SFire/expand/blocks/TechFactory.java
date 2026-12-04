@@ -75,11 +75,12 @@ public class TechFactory extends PayloadBlock{
         commandable = true;
 
         //快转可以考虑开，但是动画方面得重做
+        //考虑搞个纳米机器人蜂群建造动画，日后啃完effect搞
         quickRotate = false;
         ambientSound = Sounds.loopUnitBuilding;
         ambientSoundVolume = 0.13f;
 
-        //直接复制单位厂，爽
+        //直接复制单位厂
         configurable = true;
         clearOnDoubleTap = true;
         saveConfig = true;
@@ -205,7 +206,7 @@ public class TechFactory extends PayloadBlock{
     public String sideName(int index){
         return name + "-side" + (index >= 2 ? 2 : 1);
     }
-    @Override
+    @Override//红温了load不能用
     public TextureRegion[] icons(){
         return new TextureRegion[]{region, topRegion};
     }
@@ -318,7 +319,8 @@ public class TechFactory extends PayloadBlock{
 
     public class TechFactoryBuild extends PayloadBlockBuild<Payload>{
         protected IntSeq readUnits = new IntSeq();
-        //holds drone IDs that have been sent, but not synced yet - add to list as soon as possible
+        //控制建造无人机id，不主动刷新，测出来可以作图的时候卡一些高级单位进去，然后切回原小单位
+        //臭猫的todo要修sync
         protected IntSeq whenSyncedUnits = new IntSeq();
 
         public @Nullable Vec2 commandPos;
@@ -386,7 +388,7 @@ public class TechFactory extends PayloadBlock{
         public boolean shouldConsume(){
             var plan = plan();
             if(plan == null) return false;
-            //liquid is only consumed when building is done
+            //仅在无人机群升空之后开始喝水
             return enabled && !wasOccupied && Units.canCreate(team, plan.unit) && consPayload.efficiency(this) > 0 && consItem.efficiency(this) > 0 && team.activateUnitFactories();
         }
 
@@ -528,7 +530,7 @@ public class TechFactory extends PayloadBlock{
                 readUnits.clear();
             }
 
-            //read newly synced drones on client end
+            //read newly synced drones on client end 客户端sync无人机？为啥要搞这个
             if(units.size < dronesCreated && whenSyncedUnits.size > 0){
                 whenSyncedUnits.each(id -> {
                     var unit = Groups.unit.getByID(id);
@@ -540,7 +542,7 @@ public class TechFactory extends PayloadBlock{
 
             units.removeAll(u -> !u.isAdded() || u.dead || !(u.controller() instanceof AssemblerAI));
 
-            //unsupported
+            //unsupported 停机删除无人机
             if(!allowUpdate()){
                 progress = 0f;
                 units.each(Unit::kill);
@@ -555,8 +557,7 @@ public class TechFactory extends PayloadBlock{
             if(units.size < dronesCreated && enabled && (droneProgress += delta() * state.rules.unitBuildSpeed(team) * powerStatus / droneConstructTime) >= 1f){
                 if(!net.client()){
                     var unit = droneType.create(team);
-                    //If a unit isn't using AssemblerAI, it's bugged, likely because of an incorrect data patch or mod.
-                    //In that case, just ignore it and don't spawn anything
+                    //强锁type，要不然闪退，不看注释我都记得，此事与阔野中心初版已有记载（
                     if(unit.controller() instanceof AssemblerAI){
                         if(unit instanceof BuildingTetherc bt){
                             bt.building(this);
@@ -565,9 +566,6 @@ public class TechFactory extends PayloadBlock{
                         unit.rotation = 90f;
                         unit.add();
                         units.add(unit);
-                        //原版这里走 Call.assemblerDroneSpawned(tile, id)，
-                        //但那个远程调用内部只认 UnitAssemblerBuild，对本方块不成立，
-                        //而无人机 id 本来就写在建筑状态里靠同步下发，所以直接调本地版本即可。
                         droneSpawned(unit.id);
                     }else{
                         droneProgress = 0f;
@@ -586,7 +584,6 @@ public class TechFactory extends PayloadBlock{
                 payload = null;
             }
 
-            //arrange units around perimeter
             for(int i = 0; i < units.size; i++){
                 var unit = units.get(i);
                 var ai = (AssemblerAI)unit.controller();
@@ -604,8 +601,7 @@ public class TechFactory extends PayloadBlock{
 
             var plan = plan();
             if(plan == null) return;
-
-            //check if all requirements are met
+            //是否生产此次单位
             if(!wasOccupied && efficiency > 0 && Units.canCreate(team, plan.unit)){
                 warmup = Mathf.lerpDelta(warmup, efficiency, 0.1f);
 
@@ -663,7 +659,7 @@ public class TechFactory extends PayloadBlock{
         public void draw(){
             Draw.rect(region, x, y);
 
-            //draw input conveyors
+            //输入的贴图
             for(int i = 0; i < 4; i++){
                 if(blends(i) && i != rotation){
                     Draw.rect(inRegion, x, y, (i * 90) - 180);
@@ -719,6 +715,7 @@ public class TechFactory extends PayloadBlock{
 
             Draw.alpha(Math.min(1f - invalidWarmup, warmup));
 
+            //单位建造特效
             for(var unit : units){
                 if(!((AssemblerAI)unit.controller()).inPosition()) continue;
 
@@ -729,6 +726,7 @@ public class TechFactory extends PayloadBlock{
                 Drawf.buildBeam(px, py, spawn.x, spawn.y, plan.unit.hitSize/2f);
             }
 
+            //中心方框定位
             Fill.square(spawn.x, spawn.y, plan.unit.hitSize/2f);
 
             Draw.reset();
@@ -745,6 +743,7 @@ public class TechFactory extends PayloadBlock{
 
             float outSize = plan.unit.hitSize + 9f;
 
+            //被挡住的红框
             if(invalidWarmup > 0){
                 Lines.stroke(2f, Tmp.c3.set(Pal.accent).lerp(Pal.remove, invalidWarmup).a(invalidWarmup));
                 Drawf.dashSquareBasic(spawn.x, spawn.y, outSize);
