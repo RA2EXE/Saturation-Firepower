@@ -15,7 +15,6 @@ import mindustry.content.*;
 import mindustry.entities.*;
 import mindustry.entities.UnitSorts;
 import mindustry.entities.abilities.*;
-import mindustry.entities.abilities.StatusFieldAbility;
 import mindustry.entities.bullet.*;
 import mindustry.entities.effect.*;
 import mindustry.entities.part.*;
@@ -73,6 +72,7 @@ public class SFBlocks {
     darkScrap, darkCoal, darkTi, darkTh,
     wallLead, wallTitanium, wallThorium,
     wallStrontium, wallRubidium, wallChromium, wallFermium,
+    iceGasBlue,iceGasRed,
 
     //crafting
     crusher, largeMelter, sporeCompressor, flywheelCentrifuge,
@@ -128,7 +128,7 @@ public class SFBlocks {
     defensePlatformPlasma,
 
     //units
-    terrAssembler, hoveAssembler, payloadConstrustor, specFactory, pentativeReconstrustor,
+    terrAssembler, hoveAssembler, payloadConstrustor, specFactory, pentativeReconstrustor, techFarctory,
     nanoUnitRegener
     //campaign
 
@@ -1090,10 +1090,12 @@ public class SFBlocks {
         wallLead = new OreBlock("wall-lead",Items.lead){{wallOre = true;}};
         wallTitanium = new OreBlock("wall-titanium",Items.titanium){{wallOre = true;}};
         wallThorium = new OreBlock("wall-thorium",Items.thorium){{wallOre = true;}};
-        wallStrontium = new OreBlock("wall-rubidium",SFItems.rubidium){{wallOre = true;}};
-        wallRubidium = new OreBlock("wall-fermium",SFItems.fermium){{wallOre = true;}};
+        wallStrontium = new OreBlock("wall-strontium",SFItems.strontium){{wallOre = true;}};
+        wallRubidium = new OreBlock("wall-rubidium",SFItems.rubidium){{wallOre = true;}};
         wallChromium = new OreBlock("wall-chromium",SFItems.chromium){{wallOre = true;}};
         wallFermium = new StaticWall("fission-core-ruin"){{itemDrop=SFItems.fermium;variants=2;}};
+        iceGasBlue = new StaticWall("carbonated-ice"){{itemDrop=SFItems.solidFuel;variants=3;}};
+        iceGasRed = new StaticWall("carbonated-red-ice"){{itemDrop=SFItems.solidFuel;variants=3;}};
         //endregion
         //region crafting
         crusher = new GenericCrafter("crusher") {{
@@ -10924,27 +10926,48 @@ public class SFBlocks {
             size = 11;
             liquidCapacity = 3000;
             upgrades.addAll(
-                new UnitType[]{UnitTypes.reign, SFUnitTypes.liXian},
-                new UnitType[]{UnitTypes.corvus, SFUnitTypes.diXing},
-                new UnitType[]{UnitTypes.toxopid, SFUnitTypes.panLong},
-                new UnitType[]{UnitTypes.oct, SFUnitTypes.guangHan},
-                new UnitType[]{UnitTypes.eclipse, SFUnitTypes.yuHui},
-                new UnitType[]{UnitTypes.omura, SFUnitTypes.tengWang},
-                new UnitType[]{UnitTypes.navanax, SFUnitTypes.luoHan},
-                new UnitType[]{SFUnitTypes.tank5, SFUnitTypes.tank6},
-                new UnitType[]{SFUnitTypes.air5, SFUnitTypes.air6},
-                new UnitType[]{SFUnitTypes.naval5, SFUnitTypes.naval6},
-                new UnitType[]{SFUnitTypes.hover5, SFUnitTypes.hover6}
+                    new UnitType[]{UnitTypes.reign, SFUnitTypes.liXian},
+                    new UnitType[]{UnitTypes.corvus, SFUnitTypes.diXing},
+                    new UnitType[]{UnitTypes.toxopid, SFUnitTypes.panLong},
+                    new UnitType[]{UnitTypes.oct, SFUnitTypes.guangHan},
+                    new UnitType[]{UnitTypes.eclipse, SFUnitTypes.yuHui},
+                    new UnitType[]{UnitTypes.omura, SFUnitTypes.tengWang},
+                    new UnitType[]{UnitTypes.navanax, SFUnitTypes.luoHan},
+                    new UnitType[]{SFUnitTypes.tank5, SFUnitTypes.tank6},
+                    new UnitType[]{SFUnitTypes.air5, SFUnitTypes.air6},
+                    new UnitType[]{SFUnitTypes.naval5, SFUnitTypes.naval6},
+                    new UnitType[]{SFUnitTypes.hover5, SFUnitTypes.hover6}
             );
             researchCostMultiplier = 0.2f;
             buildCostMultiplier = 0.7f;
-            constructTime = 240 *60f;
+            constructTime = 240 * 60f;
 
-            consumePower(30*2f);
+            consumePower(30 * 2f);
             consumeItems(with(Items.silicon, 800, Items.surgeAlloy,800, SFItems.waveSteel, 1300, SFItems.discFabric, 600));
             consumeLiquid(SFLiquids.nanoFluid, 180f / 60f);
             //consumeLiquid(Liquids.cryofluid, 3f);
         }};
+        /*techFarctory = new TechFactory("tech-farctory") {{
+            health = 12000;
+            armor = 30;
+            size = 13;
+            areaSize = 17+6;
+
+            liquidCapacity = 10000;
+            requirements(Category.units, with(Items.copper,1));
+            buildVisibility = BuildVisibility.sandboxOnly;
+
+            consumePower(30f);
+            consumeLiquid(SFLiquids.nanoFluid, 3f);
+            plans.add(
+                    new UnitAssembler.AssemblerUnitPlan(SFUnitTypes.tank1, 60f * 200f, PayloadStack.list(
+                            SFUnitTypes.liXian,1,
+                            armorContainmentUnit,8,
+                            discContainmentUnit,3
+                    )),
+            );
+            droneType = SFUnitTypes.assemblerDrone2;
+        }};*///dp支线战役可开始施工
         nanoUnitRegener = new RepairTower("nano-unit-regener") {{
             requirements(Category.units, with(Items.metaglass,300, Items.plastanium,400, SFItems.waveSteel,400, Items.surgeAlloy,300,SFItems.nanoCore,400));
             size = 4;

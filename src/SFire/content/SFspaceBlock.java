@@ -17,6 +17,7 @@ import mindustry.world.blocks.distribution.*;
 import mindustry.world.blocks.liquid.*;
 import mindustry.world.blocks.power.*;
 import mindustry.world.blocks.production.*;
+import mindustry.world.blocks.units.UnitFactory;
 import mindustry.world.consumers.*;
 import mindustry.world.draw.*;
 import mindustry.world.meta.Attribute;
@@ -640,18 +641,20 @@ public class SFspaceBlock {
 
         //endregion
 
-         /*spaceFactory = new UnitFactory("space-factory"){{
-            health = 11200;
+         spaceFactory = new UnitFactory("space-factory"){{
+            health = 2000;
             requirements(Category.units, with(Items.silicon,200, SFItems.waveSteel,360, SFItems.nanoCore,250));
             size = 7;
             consumePower(5f);
             plans = Seq.with(
-            new UnitPlan(SFUnitTypes.arma, 60* 45f, SFItems.waveSteel,1),
-            new UnitPlan(SFUnitTypes.piercer, 60* 45f, SFItems.waveSteel,1),
-            new UnitPlan(SFUnitTypes.vagris, 60* 45f, SFItems.waveSteel,1),
-            new UnitPlan(SFUnitTypes.shatter, 60* 45f, SFItems.waveSteel,1)
-            )
-        }};*/
+            new UnitPlan(SFUnitTypes.ship11, 60* 45f, with(
+                    Items.silicon,60, Items.titanium,100, SFItems.waveSteel,80
+            ))
+            //new UnitPlan(SFUnitTypes.ship21, 60* 45f,
+            //new UnitPlan(SFUnitTypes.ship31, 60* 45f,
+            //new UnitPlan(SFUnitTypes.ship41, 60* 45f,
+            );
+        }};
 
     }
 }

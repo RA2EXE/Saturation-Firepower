@@ -25,7 +25,7 @@ import mindustry.world.consumers.*;
 import mindustry.world.draw.*;
 import mindustry.world.meta.*;
 
-//第一版制作 @鸽子
+//第一版制作 @澪肆学妹睡不醒
 //第二版修改 @RAidea 遗留bug修复 可视化修正 txt修正 draw适配 复制或蓝图config适配 逻辑config适配 建筑预览可视化修正
 
 

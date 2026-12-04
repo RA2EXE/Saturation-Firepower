@@ -7,7 +7,7 @@ import mindustry.entities.*;
 import mindustry.content.*;
 import mindustry.world.consumers.*;
 
-//第一版制作 @鸽子
+//第一版制作 @澪肆学妹睡不醒
 //第二版修改 @RAidea 修复空多态的[W]
 
 public class Formula {

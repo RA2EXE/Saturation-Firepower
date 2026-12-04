@@ -33,28 +33,6 @@ block.sfire-mod-战研.name = 战争实验室
 block.sfire-mod-战研.description = 研发能够制衡其他究级科技的新式机械。需要大量冷冻液支持运行。必须优先保护！\n[red]不要急于求成[white]，科研不是短时间内可以成功的。\n[scarlet]急 急 急 急 急 急 急\n我是[stat]急急国王！
 
 
-#——物流——#
-block.sfire-mod-裂位驱动器.name = 裂位驱动器
-block.sfire-mod-裂位驱动器.description = 超远距离发送物品包，收集一定物品后将其发射到另一个裂位驱动器中。\n最低发射容量：60
-block.sfire-mod-机械卸载器.name = 机械卸载器
-block.sfire-mod-机械卸载器.description = 慢速卸载临近方块中的指定物品。
-
-
-block.sfire-mod-铜供应点.name = 铜供应点
-block.sfire-mod-铅供应点.name = 铅供应点
-block.sfire-mod-沙供应点.name = 沙供应点
-block.sfire-mod-煤供应点.name = 煤供应点
-block.sfire-mod-硅供应点.name = 硅供应点
-block.sfire-mod-石墨供应点.name = 石墨供应点
-block.sfire-mod-玻璃供应点.name = 玻璃供应点
-block.sfire-mod-钛供应点.name = 钛供应点
-block.sfire-mod-钍供应点.name = 钍供应点
-block.sfire-mod-塑钢供应点.name = 塑钢供应点
-block.sfire-mod-布供应点.name = 布供应点
-block.sfire-mod-巨浪供应点.name = 巨浪供应点
-block.sfire-mod-硫供应点.name = 硫供应点
-block.sfire-mod-爆混供应点.name = 爆混供应点
-block.sfire-mod-纳米供应点.name = 纳米供应点
 #——布景——#
 block.sfire-mod-任务-稳定塔.name = 相位稳定塔
 block.sfire-mod-任务-稳定塔.description = 大型实验性现实稳定塔，为所在区域附近的数百单位距离内稳定虚数指数。\n这可以隔绝任何从虚轴逸散的裂能导致的影响，代价便是需要主动填补这块能量空穴。\n[goldenrod]“尽管是否成功修复都无法观测，其无用损耗也不可避免，但总比在背后发现一道塞得下泰特单位的裂缝要好”\n——■■■■■■
@@ -78,49 +56,36 @@ unit.mindustry-nova.details = 塞 星 双 枪 手
 unit.mindustry-quasar.details = 升级火控系统，安装高聚光设备，强行突破塑钢墙
 unit.mindustry-vela.details = 优化底盘稳定，搭载小型侵蚀光束。安装更强劲的推进器。\n[red]突袭！
 unit.mindustry-corvus.details = 高强度正面装甲，直线爆破波束，更适应前进压制
-unit.sfire-mod-路辅6.name = 地星
-unit.sfire-mod-路辅6.description = 折跃能量炸弹砸向敌人造成严重破坏，对护盾杀伤力显著。\n发射大型脉冲激光束并修复友方建筑。\n为临近的友方单位提供强化。\n能跨越大多数地形。
 
 unit.mindustry-crawler.details = 更强的行动能力！更坚固的包装外壳！更大的装药量！\n初步具备对中小型建筑的毁灭打击能力
 unit.mindustry-atrax.details = 更强的流体喷射器，安装小型矿渣桶发射器
 unit.mindustry-spiroct.details = 翻新动力系统，拥有更强的机动性与持续作战能力
-unit.sfire-mod-爬爬6.name = 盘龙
-unit.sfire-mod-爬爬6.description = 发射盘龙火箭与大量激光，并在此过程中修复自己，能够长时间持续作战。\n能跨越大多数地形。
 
-unit.mindustry-flare.details = 安装搜空雷达与狗斗机炮\n咬住！
+
+
 unit.mindustry-horizon.details = 专业反建筑攻顶燃烧弹
 unit.mindustry-zenith.details = 扩增导弹发射巢大小
 unit.mindustry-antumbra.details = 我们修复并升级了月影原型机所使用的导弹巢，并换装小型化幽灵炮
 unit.mindustry-eclipse.details = 升级火炮射击系统与弹药，安装更强劲的激光发生器
-unit.sfire-mod-空战6.name = 余晖
-unit.sfire-mod-空战6.description = 攻击附近所有敌人。发射密集的带电分裂弹与大型巡航导弹。发射巨型激光熔化敌人并引起火灾。
 
 unit.mindustry-mono.details = 引擎升级，容量优化
 unit.mindustry-poly.details = 安装更可靠的制导系统
 unit.mindustry-mega.details = 为适应前线安装更强的激光发射器与护甲，携带纳米修复仪
 unit.mindustry-quad.details = 装载多弹头EMP航空炸弹
 unit.mindustry-oct.details = 搭载修复光束与纳米导弹
-unit.sfire-mod-空辅6.name = 广寒
-unit.sfire-mod-空辅6.description = 高速修理友方单位并提供护盾，携带超载能量场电击敌人并发射切割光束。可以携带大型单位。
+
 
 unit.mindustry-risso.details = 先进反制机炮，自主寻的导弹
 unit.mindustry-minke.details = 无后座加农炮，升级防空系统
 unit.mindustry-bryde.details = 换用集束爆破弹头，更新导弹系统
 unit.mindustry-sei.details = 换用合金导弹发射器与水冷幽灵炮
-unit.sfire-mod-海战6.name = 滕王
-unit.sfire-mod-海战6.description = 发射密集的高爆导弹与破片导弹。搭载裂位轨道炮，对护盾有强烈破坏性。
 
 unit.mindustry-retusa.details = 强化船体结构，换装二型鱼雷发射器
 unit.mindustry-oxynoe.details = 升级能量供应系统，可以将过剩能量储存、释放
 unit.mindustry-cyerce.details = 更高的载弹量，更强的修理能力，同时搭载声波系统，但能量分配可能会出现问题
 unit.mindustry-navanax.details = 升级极限电容以及新型电磁脉冲炮，搭载小型侵蚀光束
-unit.sfire-mod-海辅6.name = 罗汉
-unit.sfire-mod-海辅6.description = 攻击附近所有敌人。发射大量脉冲弹与震爆弹，对敌方供给链造成毁灭性打击。\n保护并修复临近的友方单位。
 
 
-unit.sfire-mod-阔野.name = 阔野
-unit.sfire-mod-阔野.description = 投送超载引力发生器与光子导弹。间歇性发射冲击束，配备空域静电场。
-unit.sfire-mod-阔野.details = 对敌战线越来越广阔，每次行动所遭遇的敌对势力越来越强大，阔野的出现几乎解决了所有难题。作为一支全能战舰，无论是攻城还是破军，他无所不能。\n凶悍的火力与极强的建造、保护能力使得他完全足以独当一面。\n同时其过高的耗材与巨大的维护消耗成为了后勤的一大考验，目前仅有第五军团拥有批量派遣阔野的能力。
 unit.sfire-mod-碎辰.name = 碎辰
 unit.sfire-mod-碎辰.description = 只攻击指定目标，发射超视距弹道能量弹，[gold]有概率强行突破力场直接攻入内部。[gray]装甲厚重但几乎没有近战自保能力。
 
@@ -152,22 +117,23 @@ unit.sfire-mod-西木.description = 行动代号：“破天”-针对性剿灭�
 unit.sfire-mod-西木.details = [#ebf2a2]溢裂数据库已解码：\n[]战略级轨道轰炸机，技术成熟（艹，是个坏消息）。搭载一门峰压射线和冷脉冲炮。能够多次反复进出战场，携带各种炸药、单位对目标进行毁灭性打击。
 
 
-unit.sfire-mod-电鳄.name = 电鳄
-unit.sfire-mod-电鳄.description = 搭载三联装重型裂电炮，近地悬浮能跨越部分地形。
-unit.sfire-mod-电鳄.details = [#a3ba73]溢裂数据库已解码：\n[]实验型重型悬浮载具，从其内置系统与能量分配推测由雷鸣系列发展而来。\n从中央数据库获取其蓝图后，逆向工程的难度大幅降低并迅速复原了机型。后续的改进型号中增设短程推进系统，用于翻越中小型复杂地形。
 unit.sfire-mod-雷神炮艇.name = 霹雳
 unit.sfire-mod-雷神炮艇.description = 搭载分装式对地脉冲炮，对空中目标发射瘫痪性脉冲导弹。
 unit.sfire-mod-雷神炮艇.details = [#a3ba73]溢裂数据库已解码：\n[]重型火力投送载具，尽管其内部设备已经大幅改动，但依然可以看出雷鸣系列的影子。\n[black]看来是技术成熟的种类
 
+
 unit.sfire-mod-沧海A.name = 沧海
 unit.sfire-mod-沧海A.description = 标准化水面战斗舰艇。
-unit.sfire-mod-沧海A.details = [#a3ba73]溢裂数据库已解码：\n[]代号“沧海”\n全波段雷达隐身，海面作战主力舰种。我们的海面防御大多数都被其武器系统压制，其导弹配置被加密，其余由型号编号推测为升级优化的另一批制式装备。\n千倍警惕，万分小心！尤其是它的导弹系统，能量与实弹的混合打击方案能轻易过载绝大多数拦截体系，倘若时运不佳再承受一次其他方向的饱和打击······那绝对不是一个好事情
+unit.sfire-mod-沧海A.details = [#a3ba73]溢裂数据库已解码：\n[]代号“沧海”\n全波段雷达隐身，海面作战主力舰种。我们的海面防御大多数都被其武器系统压制，其导弹配置被加密，其余由型号编号推测为升级优化的另一批制式装备。\n其导弹系统的能量实弹混合打击方案能轻易过载绝大多数拦截体系，倘若时运不济再承受一次其他方向的饱和打击······那绝对不是一个好事情
+
 unit.sfire-mod-沧海B.name = 洪波
 unit.sfire-mod-沧海B.description = 标准化两栖攻击舰，搭载多种单位登陆作战。
-unit.sfire-mod-沧海B.details = [#a3ba73]溢裂数据库已解码：\n[]代号“洪波”\n全波段雷达隐身，大型登陆舰。船舱容量极大，能够容纳多数单位并且搭载更多弹药，通常会跟随登陆部队行动并承担特殊火力或修复等事项。\n“外侧为莱普硬化装甲······这东西是怎么上岸的？或者说，这鬼玩意是怎么浮起来的？？？”
+unit.sfire-mod-沧海B.details = [#a3ba73]溢裂数据库已解码：\n[]代号“洪波”\n全波段雷达隐身，大型登陆舰。船舱容量极大，能够容纳多数单位并且搭载更多弹药，通常会跟随登陆部队行动并承担特殊火力或修复等事项。
+
 #unit.sfire-mod-沧海C.name = 碣石
 #unit.sfire-mod-沧海C.description = 重型舰只，搭载一台大型护盾投影仪以及数个裂解光束。\n进入固定防守姿态后展开剩余火力系统。
-#unit.sfire-mod-沧海C.details = [#a3ba73]溢裂数据库已解码：\n[]代号“碣石”\n重型多功能集成巡洋舰，功能更加全面且强悍：防空反舰、实弹拦截、维修援助······\n似乎采用新型装甲结构，常规武器（尤其是能量武器）对作用微乎其微。\n所幸[darkerGray]该种型号的[]舰只并没有形成多少战斗力，推测投入实战时间并不久且动力系统尚不完善。
+#unit.sfire-mod-沧海C.details = [#a3ba73]溢裂数据库已解码：\n[]代号“碣石”\n重型多功能集成巡洋舰，功能更加全面且强悍：防空反舰、实弹拦截、维修援助······\n似乎采用新型装甲结构，常规武器对其作用微乎其微。\n所幸[darkerGray]该种型号的[]舰只并没有形成多少战斗力，推测投入实战时间并不久且动力系统尚不完善。
+
 #unit.sfire-mod-沧海D.name = 刃海
 #unit.sfire-mod-沧海D.description = 标准化水面主力舰艇。
 #unit.sfire-mod-沧海D.details = [#a3ba73]溢裂数据库已解 ：\n[]代号“刃海”\n刃海级导弹巡洋舰，全波段雷达隐身，武库级导弹配置\n搭载几乎所有已知和未知（有待考证）种类的导弹，只搭载了少部分近防炮与常规舰炮。\n与之作战显然不是一个好主意，一旦遭遇则最先抵达雷达范围内的应会是各种型号的导弹，不奢求舰队对其有多少反击能力，应当立刻报告坐标并警告周围部队远离此处。

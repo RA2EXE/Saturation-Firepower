@@ -265,11 +265,13 @@ public class IonDrill extends BeamDrill{
                 if(boostWarmup < 0.99f){
                     Draw.alpha(1f - boostWarmup);
                     Drawf.laser(laser, laserEnd, x, y, lx, ly, width);
+                    Draw.z(30.5f);
                 }
 
                 if(boostWarmup > 0.001f){
                     Draw.alpha(boostWarmup);
                     Drawf.laser(laserBoost, laserEndBoost, x, y, lx, ly, width);
+                    Draw.z(30.5f);
                 }
 
                 Draw.color();
