@@ -38,6 +38,7 @@ public class SpaceFactory extends TechFactory{
         }
 
         //tier够的时候解锁当前配方，我在寻思要不要给红警的科技体系引入进来而不是使用一个需要建造的扩展坞？
+        //考虑弄个全局tier提升器？
         @Override
         public Seq<AssemblerUnitPlan> availablePlans(){
             Seq<AssemblerUnitPlan> result = new Seq<>();

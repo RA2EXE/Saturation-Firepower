@@ -71,53 +71,6 @@ public class TechFactory extends UnitAssembler{
     }
 
     /*@Override
-    public void init(){
-        updateClipRadius((areaSize + 1) * tilesize);
-
-        consume(consPayload = new ConsumePayloadDynamic((TechFactoryBuild build) -> build.plan().requirements));
-        consume(consItem = new ConsumeItemDynamic((TechFactoryBuild build) -> build.plan().itemReq != null ? build.plan().itemReq : ItemStack.empty));
-        consume(new ConsumeLiquidsDynamic((TechFactoryBuild build) -> build.plan().liquidReq != null ? build.plan().liquidReq : LiquidStack.empty));
-
-        super.init();
-
-        initCapacities();
-    }
-
-    @Override
-    public void afterPatch(){
-        super.afterPatch();
-
-        initCapacities();
-    }
-
-    public void initCapacities(){
-        consumeBuilder.each(c -> c.multiplier = b -> state.rules.unitCost(b.team));
-
-        itemCapacity = 10;
-        capacities = new int[Vars.content.items().size];
-        for(AssemblerUnitPlan plan : plans){
-            if(plan.itemReq != null){
-                for(ItemStack stack : plan.itemReq){
-                    capacities[stack.item.id] = Math.max(capacities[stack.item.id], stack.amount * 2);
-                    itemCapacity = Math.max(itemCapacity, stack.amount * 2);
-                }
-            }
-
-            if(plan.liquidReq != null){
-                for(LiquidStack stack : plan.liquidReq){
-                    if(stack.liquid.id < liquidFilter.length) liquidFilter[stack.liquid.id] = true;
-                }
-            }
-        }
-    }
-
-    @Override
-    public void checkContentArrayCapacity(int items, int liquids){
-        super.checkContentArrayCapacity(items, liquids);
-        if(capacities.length != items) capacities = Arrays.copyOf(capacities, items);
-    }*/
-
-    /*@Override
     public void setBars(){
         super.setBars();
 
@@ -154,21 +107,6 @@ public class TechFactory extends UnitAssembler{
         ));
     }*/
 
-    /*@Override
-    public void drawPlanRegion(BuildPlan plan, Eachable<BuildPlan> list){
-        Draw.rect(region, plan.drawx(), plan.drawy());
-        Draw.rect(plan.rotation >= 2 ? sideName(2) : sideName(1), plan.drawx(), plan.drawy(), plan.rotation * 90);
-        Draw.rect(topRegion, plan.drawx(), plan.drawy());
-    }*/
-
-    /*public String sideName(int index){
-        return name + "-side" + (index >= 2 ? 2 : 1);
-    }
-    @Override//红温了load不能用
-    public TextureRegion[] icons(){
-        return new TextureRegion[]{region, topRegion};
-    }*/
-
     @Override
     public void setStats(){
         super.setStats();
@@ -184,38 +122,6 @@ public class TechFactory extends UnitAssembler{
             }
         }
     }
-
-    /*public Rect getRect(Rect rect, float x, float y, int rotation){
-        rect.setCentered(x, y, areaSize * tilesize);
-        float len = tilesize * (areaSize + size)/2f;
-
-        rect.x += Geometry.d4x(rotation) * len;
-        rect.y += Geometry.d4y(rotation) * len;
-
-        return rect;
-    }
-
-    @Override
-    public void drawPlace(int x, int y, int rotation, boolean valid){
-        super.drawPlace(x, y, rotation, valid);
-
-        x *= tilesize;
-        y *= tilesize;
-        x += offset;
-        y += offset;
-
-        Rect rect = getRect(Tmp.r1, x, y, rotation);
-
-        Drawf.dashRect(valid ? Pal.accent : Pal.remove, rect);
-    }
-
-    @Override
-    public boolean canPlaceOn(Tile tile, Team team, int rotation){
-        Rect rect = getRect(Tmp.r1, tile.worldx() + offset, tile.worldy() + offset, rotation).grow(0.1f);
-        return
-            !indexer.getFlagged(team, BlockFlag.unitAssembler).contains(b -> b != tile.build && b.block instanceof TechFactory factory && factory.getRect(Tmp.r2, b.x, b.y, b.rotation).overlaps(rect)) &&
-            !team.data().getBuildings(ConstructBlock.get(size)).contains(b -> b != tile.build && ((ConstructBuild)b).current instanceof TechFactory factory && factory.getRect(Tmp.r2, b.x, b.y, b.rotation).overlaps(rect));
-    }*/
 
     public class TechFactoryBuild extends UnitAssemblerBuild{
 

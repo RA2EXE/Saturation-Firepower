@@ -47,8 +47,7 @@ public class SFspaceBlock {
 
     //unit
     engineCabin,
-    spaceFactory, spaceUpgrate
-
+    spaceFactory, dockingStation, dockingStation2
     ;
 
     public static void load() {
@@ -665,25 +664,55 @@ public class SFspaceBlock {
         engineCabin = new UnitFactory("engineering-cabin") {{
             size = 4;
             health = 1200;
+            requirements(Category.units, with(Items.titanium,160, Items.silicon,100, SFItems.chromium,110));
+            consumePower(2.5f);
+            plans = Seq.with(
+                    //new UnitPlan(SFUnitTypes.drift, 15 *60, with(Items.chromium,45, Items.silicon,60)),
+                    //new UnitPlan(SFUnitTypes.ionize, 20 *60, with(Items.rubidium,45, Items.silicon,60)),
+                    //new UnitPlan(SFUnitTypes.),
 
+            );
         }};
         spaceFactory = new SpaceFactory("space-factory") {{
             health = 5000;
-            requirements(Category.units, with(Items.silicon, 200, SFItems.waveSteel, 360, SFItems.nanoCore, 250));
+            requirements(Category.units, with(Items.titanium,500, Items.silicon,300, SFItems.waveSteel,360));
+            areaSize = 11+4;
             size = 7;
-            consumePower(5f);
+            consumePower(6f);
+            consumeLiquid(Liquids.ozone,20 /60f);
             plans.add(
-                    new UnitAssembler.AssemblerUnitPlan(SFUnitTypes.ship11, 45 * 60, PayloadStack.list(
-                            Items.silicon, 60, Items.titanium, 100, SFItems.waveSteel, 80
-                    ))
+                    new SpacePlan(SFUnitTypes.air1, 45 * 60, PayloadStack.list(
+                            Items.silicon, 60, Items.titanium, 100, SFItems.waveSteel, 80),
+                            0),
+                    new SpacePlan(SFUnitTypes.air2, 45 * 60, PayloadStack.list(
+                            Items.silicon, 60, Items.titanium, 100, SFItems.waveSteel, 80),
+                            0),
+                    new SpacePlan(SFUnitTypes.air3, 45 * 60, PayloadStack.list(
+                            Items.silicon, 60, Items.titanium, 100, SFItems.waveSteel, 80),
+                            1),
+                    new SpacePlan(SFUnitTypes.air4, 45 * 60, PayloadStack.list(
+                            Items.silicon, 60, Items.titanium, 100, SFItems.waveSteel, 80),
+                            2)
+
             );
             //new UnitPlan(SFUnitTypes.ship21, 60* 45f,
             //new UnitPlan(SFUnitTypes.ship31, 60* 45f,
             //new UnitPlan(SFUnitTypes.ship41, 60* 45f,
         }};
-        spaceUpgrate = new UnitAssemblerModule("docking-station") {{
-            size = 3;
+        dockingStation = new UnitAssemblerModule("docking-station") {{
+            size = 2;
 
+            buildTime = 90 * 60;
+            requirements(Category.units, with(Items.graphite,700, Items.thorium,800, SFItems.tayrAlloy,650));
+            consumePower(6f);
+        }};
+        dockingStation2 = new UnitAssemblerModule("upgrade-station") {{
+            size = 2;
+            tier = 2;
+
+            buildTime = 120 * 60;
+            requirements(Category.units, with(SFItems.rubidium,1100, SFItems.crystalGallium,600, SFItems.leipAlloy,700));
+            consumePower(6f);
         }};
     }
 }
