@@ -38,8 +38,9 @@ public class TechFactory extends UnitAssembler{
         //直接复制单位厂
         //扩增tier列表功能
         configurable = true;
-        clearOnDoubleTap = true;
         saveConfig = true;
+        //必须不能被清空配置要不然会空指针
+        clearOnDoubleTap = false;
         config(Integer.class, (TechFactoryBuild build, Integer i) -> {
             if(!configurable) return;
             if(build.nowPlan == i) return;
@@ -123,6 +124,14 @@ public class TechFactory extends UnitAssembler{
         }
     }
 
+    //臭猫的init在mod之前就load了，导致不管咋搞都无法给组装器吃item
+    //甚至itemReq是null，根本读不到
+    public static AssemblerUnitPlan itemPlan(UnitType unit, float time, Seq<PayloadStack> requirements, ItemStack... items){
+        var plan = new AssemblerUnitPlan(unit, time, requirements);
+        plan.itemReq = items;
+        return plan;
+    }
+
     public class TechFactoryBuild extends UnitAssemblerBuild{
 
         public int nowPlan = -1;
@@ -132,14 +141,32 @@ public class TechFactory extends UnitAssembler{
 
         @Override
         public AssemblerUnitPlan plan(){
-            if(plans.isEmpty() || nowPlan < 0 || nowPlan >= plans.size) return null;
+            //臭猫没给组装机的配方写空选判断，这东西我也没法覆盖nullable草
+            //不要乱用null做默认判断...
+            if(nowPlan < 0 || nowPlan >= plans.size){
+                return plans.get(0);
+            }
             return plans.get(nowPlan);
+        }
+
+        @Override
+        public int getMaximumAccepted(Item item){
+            int max = 0;
+            for(var plan : plans){
+                if(plan.itemReq == null) continue;
+                for(var stack : plan.itemReq){
+                    if(stack.item == item){
+                        max = Math.max(max, stack.amount * 2);
+                    }
+                }
+            }
+            return Mathf.round(max * mindustry.Vars.state.rules.unitCost(team));
         }
 
         @Override
         public @Nullable UnitType unit(){
             var plan = plan();
-            return plan == null ? null : plan.unit;
+            return plan.unit;
         }
 
         //按照tier选列表的预留口

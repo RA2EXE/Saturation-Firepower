@@ -106,6 +106,7 @@ public class SFUnitTypes {
     //hover
     hover1, hover2, hover3, hover4, hover5, hover6,
     //spaceForce
+    drift, ionize, synthesizer,
     ship11, ship12, ship13,
     ship21, ship22, ship23,
     ship31, ship32, ship33,
@@ -7119,6 +7120,112 @@ public class SFUnitTypes {
             );
         }};
 
+        drift = new UnitType("drift"){{
+            constructor = UnitTypes.mega.constructor;
+            defaultCommand = UnitCommand.repairCommand;
+            outlineColor = SFColor.darkOutline;
+            health = 730f;
+            armor = 3;
+            hitSize = 18f;
+
+            rotateSpeed = 6f;
+            speed = 22 /7.5f;
+            drag = 0.02f;
+            accel = 0.03f;
+
+            isEnemy = false;
+            flying = true;
+            payloadCapacity = 3f * (8*8);
+            itemCapacity = 180;
+
+            moveSound = Sounds.loopExtract;
+            setEnginesMirror(
+                    new UnitEngine(30/4f,-27/4f, 2f, -45f),
+                    new UnitEngine(30/4f,28/4f,2f,45));
+            abilities.add(new MoveEffectAbility(0f, -7f, Pal.sapBulletBack, Fx.missileTrailShort, 4f){{
+                interval = 10;
+                teamColor = true;
+            }});
+
+            weapons.add(new RepairBeamWeapon(name("synthesizer-heal")) {{
+                mirror = false;
+                x = 0;
+                y = -4f;
+                shootY = 3;
+                rotateSpeed = 5f;
+                beamWidth = 1f;
+                repairSpeed = 2f;
+                targetBuildings = true;
+                bullet = new BulletType() {{
+                    maxRange = 8*10;
+                }};
+            }});
+        }};
+        ionize = new UnitType("ionize"){{
+            constructor = UnitTypes.poly.constructor;
+            defaultCommand = UnitCommand.rebuildCommand;
+            outlineColor = SFColor.darkOutline;
+            health = 600f;
+            armor = 5;
+            hitSize = 18f;
+
+            rotateSpeed = 6f;
+            speed = 12 /7.5f;
+            drag = 0.02f;
+            accel = 0.03f;
+
+            flying = true;
+            itemCapacity = 80;
+            mineBeamOffset = 46/4f;
+            mineTier = 5;
+            mineSpeed = 3;
+            mineWalls = true;
+
+            engineOffset = 48/4f;
+            engineSize = 3f;
+            //unit.sfire-mod-ionize.engineSize:3
+
+            buildBeamOffset = 46/4f;
+            buildSpeed = 1.5f;
+        }};
+        synthesizer = new UnitType("synthesizer") {{
+            constructor = UnitTypes.assemblyDrone.constructor;
+            outlineColor = SFColor.darkOutline;
+            health = 700;
+            flying = true;
+            controller = u -> new AssemblerAI();
+            speed = 1.15f;
+            rotateSpeed = 2.5f;
+            hitSize = 16;
+            payloadCapacity = 0f;
+            isEnemy = false;
+            hidden = false;
+
+            useUnitCap = false;
+            logicControllable = false;
+            playerControllable = false;
+            allowedInPayloads = false;
+            createWreck = false;
+
+            buildBeamOffset = 21/4f;
+            engineSize = 0;
+            setEnginesMirror(
+                    new UnitEngine(-8f, -11, 2.2f, 225),
+                    new UnitEngine(-11f, -4, 2.5f, 225));
+
+            weapons.add(new RepairBeamWeapon(name("synthesizer-heal")) {{
+                mirror = false;
+                x = 0;
+                y = -4f;
+                shootY = 3;
+                rotateSpeed = 5f;
+                beamWidth = 0.6f;
+                repairSpeed = 1.5f;
+                bullet = new BulletType() {{
+                    maxRange = 8*10;
+                }};
+            }});
+        }};
 
         Weapon spaceCan1 = new Weapon(name("space-cannon")){{
             reload = 20;

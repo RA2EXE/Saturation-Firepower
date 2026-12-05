@@ -10965,9 +10965,14 @@ public class SFBlocks {
                             armorContainmentUnit,8,
                             discContainmentUnit,3
                     )),
+                    new UnitAssembler.AssemblerUnitPlan(SFUnitTypes.tank2, 60f * 200f, PayloadStack.list(
+                            SFUnitTypes.diXing,1,
+                            armorContainmentUnit,5,
+                            discContainmentUnit,6
+                    ))
             );
             droneType = SFUnitTypes.assemblerDrone2;
-        }};*///dp支线战役可开始施工
+        }};//dp支线战役可开始施工*/
         nanoUnitRegener = new RepairTower("nano-unit-regener") {{
             requirements(Category.units, with(Items.metaglass,300, Items.plastanium,400, SFItems.waveSteel,400, Items.surgeAlloy,300,SFItems.nanoCore,400));
             size = 4;
