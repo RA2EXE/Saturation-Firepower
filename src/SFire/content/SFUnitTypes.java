@@ -7198,7 +7198,8 @@ public class SFUnitTypes {
             speed = 1.15f;
             rotateSpeed = 2.5f;
             hitSize = 16;
-            payloadCapacity = itemCapacity = 0f;
+            payloadCapacity = 0f;
+            itemCapacity = 0;
             isEnemy = false;
             hidden = false;
 

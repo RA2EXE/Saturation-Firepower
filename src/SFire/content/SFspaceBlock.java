@@ -681,28 +681,22 @@ public class SFspaceBlock {
             buildTime = 60 * 60;
             requirements(Category.units, with(Items.titanium,500, Items.silicon,300, SFItems.waveSteel,360));
 
-            areaSize = 11+4;
+            areaSize = 7 + 8 + 2;
             consumePower(6f);
             consumeLiquid(Liquids.ozone,20 /60f);
 
             plans.add(
-                    new SpacePlan(SFUnitTypes.air1, 45 * 60,
+                    new SpacePlan(SFUnitTypes.ship11, 55 * 60,
                             Seq.with(),0)
-                            .withItems(ItemStack.with(Items.silicon, 60, Items.titanium, 100, SFItems.waveSteel, 80)),
-                    new SpacePlan(SFUnitTypes.air2, 45 * 60,
-                            Seq.with(),0)
+                            .withItems(ItemStack.with(Items.silicon,120, Items.titanium,200, SFItems.strontium,90)),
+                    new SpacePlan(SFUnitTypes.ship12, 80 * 60,
+                            Seq.with(new PayloadStack(SFUnitTypes.ship11,1)),1)
                             .withItems(ItemStack.with(SFItems.nanoCore, 60)),
-                    new SpacePlan(SFUnitTypes.air3, 45 * 60,
-                            Seq.with(),1)
-                            .withItems(ItemStack.with(Items.titanium, 20)),
-                    new SpacePlan(SFUnitTypes.air4, 45 * 60,
-                            Seq.with(new PayloadStack(SFBlocks.steelWall,2)),2)
-                            .withItems(ItemStack.with(Items.silicon, 20))
+                    new SpacePlan(SFUnitTypes.ship13, 110 * 60,
+                            Seq.with(new PayloadStack(SFUnitTypes.ship11,1)),2)
+                            .withItems(ItemStack.with(Items.titanium, 20))
             );
             droneType = SFUnitTypes.synthesizer;
-            //new UnitPlan(SFUnitTypes.ship21, 60* 45f,
-            //new UnitPlan(SFUnitTypes.ship31, 60* 45f,
-            //new UnitPlan(SFUnitTypes.ship41, 60* 45f,
         }};
         dockingStation = new UnitAssemblerModule("docking-station") {{
             size = 2;
@@ -712,7 +706,6 @@ public class SFspaceBlock {
             buildTime = 90 * 60;
             requirements(Category.units, with(Items.graphite,700, Items.thorium,800, SFItems.tayrAlloy,650));
             consumePower(6f);
-            //consumeLiquid(Liquids.hydrogen,90 /60f);
         }};
         dockingStation2 = new UnitAssemblerModule("upgrade-station") {{
             size = 2;
@@ -723,7 +716,6 @@ public class SFspaceBlock {
             buildTime = 120 * 60;
             requirements(Category.units, with(SFItems.rubidium,1100, SFItems.crystalGallium,600, SFItems.leipAlloy,700));
             consumePower(6f);
-            //consumeLiquid(SFLiquids.mixGas,30 /60f);
         }};
     }
 }
