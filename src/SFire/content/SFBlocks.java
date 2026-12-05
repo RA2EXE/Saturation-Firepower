@@ -70,7 +70,7 @@ public class SFBlocks {
 
     strontium, rubidium, fermium, chromium,
     darkScrap, darkCoal, darkTi, darkTh,
-    wallLead, wallTitanium, wallThorium,
+    wallLead, wallTitanium,
     wallStrontium, wallRubidium, wallChromium, wallFermium,
     iceGasBlue,iceGasRed,
 
@@ -120,7 +120,7 @@ public class SFBlocks {
     kuodao, mini, woliu, tieliu, dianji, changqiang, longjuan, manyou, chuanyun, cijian, chuifa,
     fangtian, leizhenyu, qingning, chongchao,
     relang, sizhao, dianmai, liemei, cuowei,
-    dingdaer, guangyin, cimai, fengmang,dingdaerX,
+    dingdaer, guangyin, cimai, fengmang,
     yuanling, kuosan, poxiao, fenqing, zhulin, luolong,
 
     finalWeapon1, finalWeapon2,
@@ -689,12 +689,19 @@ public class SFBlocks {
             drawEdgeIn = false;
         }};
         spaceFloor3 = new Floor("space-floor-3",0){{
-            drawEdgeOut = false;
+            //drawEdgeOut = false;
             drawEdgeIn = false;
         }};
         spaceMetal = new Floor("space-metal",0);
-        spaceStationCover = new StaticWall("space-station-cover"){{variants=0;}};
-        spaceStationWall = new StaticWall("space-station-wall"){{variants=0;}};
+        spaceStationCover = new StaticWall("space-station-cover"){{
+            variants = 0;
+            autotile = true;
+            autotileMidVariants = 5;
+        }};
+        spaceStationWall = new StaticWall("space-station-wall"){{
+            variants = 0;
+            autotile = true;
+        }};
 
         discEngine = new Thruster("disc-engine") {{
             health = 4000;
@@ -1089,13 +1096,13 @@ public class SFBlocks {
 
         wallLead = new OreBlock("wall-lead",Items.lead){{wallOre = true;}};
         wallTitanium = new OreBlock("wall-titanium",Items.titanium){{wallOre = true;}};
-        wallThorium = new OreBlock("wall-thorium",Items.thorium){{wallOre = true;}};
+        //wallThorium = new OreBlock("wall-thorium",Items.thorium){{wallOre = true;}};
         wallStrontium = new OreBlock("wall-strontium",SFItems.strontium){{wallOre = true;}};
         wallRubidium = new OreBlock("wall-rubidium",SFItems.rubidium){{wallOre = true;}};
         wallChromium = new OreBlock("wall-chromium",SFItems.chromium){{wallOre = true;}};
         wallFermium = new StaticWall("fission-core-ruin"){{itemDrop=SFItems.fermium;variants=2;}};
-        iceGasBlue = new StaticWall("carbonated-ice"){{itemDrop=SFItems.solidFuel;variants=3;}};
-        iceGasRed = new StaticWall("carbonated-red-ice"){{itemDrop=SFItems.solidFuel;variants=3;}};
+        iceGasBlue = new StaticWall("carbonated-ice"){{itemDrop=SFItems.solidFuel;variants=2;}};
+        iceGasRed = new StaticWall("carbonated-red-ice"){{itemDrop=SFItems.solidFuel;variants=2;}};
         //endregion
         //region crafting
         crusher = new GenericCrafter("crusher") {{
@@ -10965,11 +10972,6 @@ public class SFBlocks {
                             armorContainmentUnit,8,
                             discContainmentUnit,3
                     )),
-                    new UnitAssembler.AssemblerUnitPlan(SFUnitTypes.tank2, 60f * 200f, PayloadStack.list(
-                            SFUnitTypes.diXing,1,
-                            armorContainmentUnit,5,
-                            discContainmentUnit,6
-                    ))
             );
             droneType = SFUnitTypes.assemblerDrone2;
         }};//dp支线战役可开始施工*/

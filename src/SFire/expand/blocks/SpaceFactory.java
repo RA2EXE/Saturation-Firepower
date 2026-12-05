@@ -2,11 +2,15 @@ package SFire.expand.blocks;
 
 import arc.Core;
 import arc.graphics.Color;
+import arc.graphics.g2d.Draw;
 import arc.struct.*;
+import arc.util.Align;
 import arc.util.Nullable;
 import arc.util.Scaling;
 import arc.util.Strings;
 import mindustry.gen.Icon;
+import mindustry.graphics.Drawf;
+import mindustry.graphics.Layer;
 import mindustry.graphics.Pal;
 import mindustry.type.*;
 import mindustry.ui.Styles;
@@ -136,9 +140,16 @@ public class SpaceFactory extends TechFactory{
             clampPlan();
         }
 
+        //直接解锁配方，但是需要tier启动建造
+        @Override
+        public Seq<AssemblerUnitPlan> availablePlans(){
+            return plans;
+        }
+
         //tier够的时候解锁当前配方，我在寻思要不要给红警的科技体系引入进来而不是使用一个需要建造的扩展坞？
         //考虑弄个全局tier提升器？
-        @Override
+        //这个刷新有问题，弃用
+        /*@Override
         public Seq<AssemblerUnitPlan> availablePlans(){
             Seq<AssemblerUnitPlan> result = new Seq<>();
             for(var plan : plans){
@@ -151,16 +162,34 @@ public class SpaceFactory extends TechFactory{
 
         public static int requiredTier(AssemblerUnitPlan plan){
             return plan instanceof SpacePlan space ? space.requiredTier : 0;
+        }*/
+
+        //检索等级
+        public boolean tierLvl(){
+            if(nowPlan < 0 || nowPlan >= plans.size) return true;
+            return currentTier >= SpaceFactory.requiredTier(plans.get(nowPlan));
+        }
+
+        @Override
+        public boolean shouldConsume(){
+            if(!tierLvl()) return false;
+            return super.shouldConsume();
         }
 
         public void clampPlan(){
-            if(nowPlan < 0 || nowPlan >= plans.size) return;
+            if(nowPlan >= plans.size) nowPlan = -1;
+        }
 
-            if(currentTier < requiredTier(plans.get(nowPlan))){
-                var avail = availablePlans();
-                nowPlan = avail.isEmpty() ? -1 : plans.indexOf(avail.get(avail.size - 1));
-                progress = 0f;
-            }
+        @Override
+        public void draw(){
+            super.draw();
+            if(tierLvl()) return;
+            var spawn = getUnitSpawn();
+
+            String text = Core.bundle.format("stat.tierlow");
+            Draw.z(Layer.overlayUI);
+            Drawf.text(text, spawn.x, spawn.y + areaSize * 4f, Pal.remove, 2f, Align.center);
+            Draw.reset();
         }
     }
 }

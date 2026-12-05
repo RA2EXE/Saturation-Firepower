@@ -27,6 +27,7 @@ import mindustry.world.meta.*;
 public class TechFactory extends UnitAssembler{
     //理论上来说是可以用的，毕竟是直接缝合臭猫的代码
     //噫吁嚱，可用也
+    public final ObjectMap<mindustry.world.Tile, Integer> planMemory = new ObjectMap<>();
 
     public TechFactory(String name){
         super(name);
@@ -45,13 +46,9 @@ public class TechFactory extends UnitAssembler{
             if(!configurable) return;
             if(build.nowPlan == i) return;
 
-            //这里只管"记住选了哪条"，不管当前 tier 能不能用。
-            //原因：玩家主动选和配置恢复（建造完成/复制建筑）最终都走这个处理器，
-            //如果在这里按 tier 拦截，配置恢复时就会把玩家上次选的丢掉。
-            //能不能用交给 plan() 判断 —— 锁住时自动退到当前可用的那条，但选择本身一直记着。
-            if(i < 0 || i >= plans.size){
-                build.nowPlan = -1;
-                build.progress = 0f;
+            //搞半天还得自己啃，我真服了
+            if(i < 0 || i >= plans.size || !build.planAvailable(plans.get(i))){
+                build.applyFirst();
                 return;
             }
             build.applyPlan(i);
@@ -61,7 +58,10 @@ public class TechFactory extends UnitAssembler{
             if(!configurable) return;
 
             int next = plans.indexOf(p -> p.unit == val);
-            if(next < 0) return;
+            if(next < 0 || !build.planAvailable(plans.get(next))){
+                build.applyFirst();
+                return;
+            }
             if(build.nowPlan == next) return;
 
             build.applyPlan(next);
@@ -70,12 +70,73 @@ public class TechFactory extends UnitAssembler{
         config(UnitCommand.class, (TechFactoryBuild build, UnitCommand command) -> build.command = command);
         configClear((TechFactoryBuild build) -> build.command = null);
     }
-
     @Override
     public void setStats(){
         super.setStats();
-        //暂时去掉tier，另一边记得加回来
-        stats.remove(Stat.moduleTier);
+
+        stats.remove(Stat.output);
+        stats.add(Stat.output, table -> {
+            table.row();
+
+            for(var plan : plans){
+                table.table(Styles.grayPanel, t -> {
+
+                    if(plan.unit.isBanned()){
+                        t.image(Icon.cancel).color(Pal.remove).size(40).pad(10);
+                        return;
+                    }
+
+                    if(plan.unit.unlockedNow()){
+                        t.image(plan.unit.uiIcon).scaling(Scaling.fit).size(40).pad(10f).left().with(i -> StatValues.withTooltip(i, plan.unit));
+                        t.table(info -> {
+                            info.defaults().left();
+                            info.add(plan.unit.localizedName);
+                            info.row();
+                            info.add(Strings.autoFixed(plan.time / 60f, 1) + " " + Core.bundle.get("unit.seconds")).color(Color.lightGray);
+                        }).left();
+
+                        t.table(req -> {
+                            req.add().grow(); //it refuses to go to the right unless I do this. please help.
+
+                            req.table(solid -> {
+                                int length = 0;
+                                if(plan.itemReq != null){
+                                    for(int i = 0; i < plan.itemReq.length; i++){
+                                        if(length % 6 == 0){
+                                            solid.row();
+                                        }
+                                        solid.add(StatValues.stack(plan.itemReq[i])).pad(5);
+                                        length++;
+                                    }
+                                }
+
+                                for(int i = 0; i < plan.requirements.size; i++){
+                                    if(length % 6 == 0){
+                                        solid.row();
+                                    }
+                                    solid.add(StatValues.stack(plan.requirements.get(i))).pad(5);
+                                    length++;
+                                }
+                            }).right();
+
+                            LiquidStack[] stacks = plan.liquidReq;
+                            if(stacks != null){
+                                for(int i = 0; i < plan.liquidReq.length; i++){
+                                    req.row();
+
+                                    req.add().grow(); //another one.
+
+                                    req.add(StatValues.displayLiquid(stacks[i].liquid, stacks[i].amount * 60f, true)).right();
+                                }
+                            }
+                        }).grow().pad(10f);
+                    }else{
+                        t.image(Icon.lock).color(Pal.darkerGray).size(40).pad(10);
+                    }
+                }).growX().pad(5);
+                table.row();
+            }
+        });
     }
 
     @Override
@@ -98,7 +159,6 @@ public class TechFactory extends UnitAssembler{
     public class TechFactoryBuild extends UnitAssemblerBuild{
 
         public int nowPlan = -1;
-        public int lastPlan = -1;
 
         //rts控制还得单独拉出来
         public @Nullable UnitCommand command;
@@ -119,6 +179,12 @@ public class TechFactory extends UnitAssembler{
             var avail = availablePlans();
             if(avail.size > 0) return avail.get(0);
             return plans.get(0);
+        }
+        public void applyFirst(){
+            var avail = availablePlans();
+            if(avail.size > 0){
+                applyPlan(plans.indexOf(avail.get(0)));
+            }
         }
 
         @Override
@@ -168,13 +234,34 @@ public class TechFactory extends UnitAssembler{
                     break;
                 }
             }
+            applyFirst();
         }
+        @Override
+        public void remove(){
+            //建筑被"替换"时走的是这条路径（Tile.changeBuild -> build.remove()）
+            rememberPlan();
+            super.remove();
+        }
+
+        @Override
+        public void onRemoved(){
+            //建筑被"拆除"时走的是这条路径（Tile.removeBuild -> build.onRemoved()）
+            rememberPlan();
+            super.onRemoved();
+        }
+
+        //记下这个工厂自己选的是哪条，重建时用它恢复（各个工厂互不影响）
+        void rememberPlan(){
+            if(tile != null && nowPlan >= 0){
+                planMemory.put(tile, nowPlan);
+            }
+        }
+
         //手动记忆最后一次选择的配方，要不然还会被IO掉气笑了
         public void applyPlan(int index){
             if(index < 0 || index >= plans.size) return;
 
             nowPlan = index;
-            lastPlan = index;
             progress = 0f;
             if(command != null && (unit() == null || !unit().commands.contains(command))){
                 command = null;

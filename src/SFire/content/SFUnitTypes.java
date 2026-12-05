@@ -7135,7 +7135,7 @@ public class SFUnitTypes {
 
             isEnemy = false;
             flying = true;
-            payloadCapacity = 3f * (8*8);
+            payloadCapacity = 3*3 * (8*8);
             itemCapacity = 180;
 
             moveSound = Sounds.loopExtract;
@@ -7147,6 +7147,7 @@ public class SFUnitTypes {
                 teamColor = true;
             }});
 
+            faceTarget = false;
             weapons.add(new RepairBeamWeapon(name("synthesizer-heal")) {{
                 mirror = false;
                 x = 0;
@@ -7197,7 +7198,7 @@ public class SFUnitTypes {
             speed = 1.15f;
             rotateSpeed = 2.5f;
             hitSize = 16;
-            payloadCapacity = 0f;
+            payloadCapacity = itemCapacity = 0f;
             isEnemy = false;
             hidden = false;
 
