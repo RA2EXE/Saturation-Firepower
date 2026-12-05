@@ -45,68 +45,31 @@ public class TechFactory extends UnitAssembler{
             if(!configurable) return;
             if(build.nowPlan == i) return;
 
-            if(i >= 0 && (i >= plans.size || !build.planAvailable(plans.get(i)))) return;
-            build.nowPlan = i < 0 || i >= plans.size ? -1 : i;
-            build.progress = 0f;
-            if(build.command != null && (build.unit() == null || !build.unit().commands.contains(build.command))){
-                build.command = null;
+            //这里只管"记住选了哪条"，不管当前 tier 能不能用。
+            //原因：玩家主动选和配置恢复（建造完成/复制建筑）最终都走这个处理器，
+            //如果在这里按 tier 拦截，配置恢复时就会把玩家上次选的丢掉。
+            //能不能用交给 plan() 判断 —— 锁住时自动退到当前可用的那条，但选择本身一直记着。
+            if(i < 0 || i >= plans.size){
+                build.nowPlan = -1;
+                build.progress = 0f;
+                return;
             }
+            build.applyPlan(i);
         });
 
         config(UnitType.class, (TechFactoryBuild build, UnitType val) -> {
             if(!configurable) return;
 
             int next = plans.indexOf(p -> p.unit == val);
-            //锁配方过滤
-            if(next < 0 || !build.planAvailable(plans.get(next))) return;
+            if(next < 0) return;
             if(build.nowPlan == next) return;
 
-            build.nowPlan = next;
-            build.progress = 0f;
-            if(build.command != null && !val.commands.contains(build.command)){
-                build.command = null;
-            }
+            build.applyPlan(next);
         });
+
         config(UnitCommand.class, (TechFactoryBuild build, UnitCommand command) -> build.command = command);
         configClear((TechFactoryBuild build) -> build.command = null);
     }
-
-    /*@Override
-    public void setBars(){
-        super.setBars();
-
-        boolean planLiquids = false;
-        for(int i = 0; i < plans.size; i++){
-            var req = plans.get(i).liquidReq;
-            if(req != null && req.length > 0){
-                for(var stack : req){
-                    addLiquidBar(stack.liquid);
-                }
-                planLiquids = true;
-            }
-        }
-
-        if(planLiquids){
-            removeBar("liquid");
-        }
-
-        addBar("progress", (TechFactoryBuild e) -> new Bar(
-            () -> Core.bundle.format("bar.progress", Strings.autoFixed(e.progress * 100f, 0)),
-            () -> Pal.ammo,
-            () -> e.progress
-        ));
-
-        addBar("units", (TechFactoryBuild e) ->
-            new Bar(() ->
-                Core.bundle.format("bar.unitcap",
-                    Fonts.getUnicodeStr(e.unit().name),
-                    e.team.data().countType(e.unit()),
-                    e.unit().useUnitCap ? Units.getStringCap(e.team) : "∞"
-                ),
-            () -> Pal.power,
-            () -> e.unit().useUnitCap ? ((float)e.team.data().countType(e.unit()) / Units.getCap(e.team)) : 1f
-        ));
-    }*/
 
     @Override
     public void setStats(){
@@ -135,6 +98,7 @@ public class TechFactory extends UnitAssembler{
     public class TechFactoryBuild extends UnitAssemblerBuild{
 
         public int nowPlan = -1;
+        public int lastPlan = -1;
 
         //rts控制还得单独拉出来
         public @Nullable UnitCommand command;
@@ -143,10 +107,18 @@ public class TechFactory extends UnitAssembler{
         public AssemblerUnitPlan plan(){
             //臭猫没给组装机的配方写空选判断，这东西我也没法覆盖nullable草
             //不要乱用null做默认判断...
+            //孩子们这个也不能用↑
             if(nowPlan < 0 || nowPlan >= plans.size){
-                return plans.get(0);
+                return firstAvailable();
+                //return plans.get(0);破案了难怪会重置，用一个bug修了一个bug
             }
             return plans.get(nowPlan);
+        }
+        //得重新在这里判断空选
+        public AssemblerUnitPlan firstAvailable(){
+            var avail = availablePlans();
+            if(avail.size > 0) return avail.get(0);
+            return plans.get(0);
         }
 
         @Override
@@ -180,15 +152,41 @@ public class TechFactory extends UnitAssembler{
         }
 
         @Override
-        public void created(){
+        public void created() {
             //自动选 第一条已解锁 且 可用的配方
-            if(nowPlan == -1){
-                for(int i = 0; i < plans.size; i++){
-                    var plan = plans.get(i);
-                    if(planAvailable(plan) && plan.unit.unlockedNow()){
-                        nowPlan = i;
-                        break;
-                    }
+            if (nowPlan == -1) {
+                Object last = block.nextConfig();
+                if (last instanceof Integer i && i >= 0 && i < plans.size) {
+                    applyPlan(i);
+                    return;
+                }
+            }
+            for(int i = 0; i < plans.size; i++){
+                var plan = plans.get(i);
+                if(planAvailable(plan) && plan.unit.unlockedNow()){
+                    applyPlan(i);
+                    break;
+                }
+            }
+        }
+        //手动记忆最后一次选择的配方，要不然还会被IO掉气笑了
+        public void applyPlan(int index){
+            if(index < 0 || index >= plans.size) return;
+
+            nowPlan = index;
+            lastPlan = index;
+            progress = 0f;
+            if(command != null && (unit() == null || !unit().commands.contains(command))){
+                command = null;
+            }
+        }
+        @Override
+        public void overwrote(Seq<Building> prev){
+            super.overwrote(prev);
+            for(var b : prev){
+                if(b instanceof TechFactoryBuild old && old.nowPlan >= 0 && old.nowPlan < plans.size){
+                    applyPlan(old.nowPlan);
+                    break;
                 }
             }
         }
