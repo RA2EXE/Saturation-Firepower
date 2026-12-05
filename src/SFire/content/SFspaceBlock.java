@@ -686,19 +686,18 @@ public class SFspaceBlock {
             consumeLiquid(Liquids.ozone,20 /60f);
 
             plans.add(
-                    new SpacePlan(SFUnitTypes.air1, 45 * 60, PayloadStack.list(
-                            Items.silicon, 60, Items.titanium, 100, SFItems.waveSteel, 80
-                    ), 0),
-                    new SpacePlan(SFUnitTypes.air2, 45 * 60, PayloadStack.list(
-                            SFBlocks.steelWall, 5),
-                            0),
-                    new SpacePlan(SFUnitTypes.air3, 45 * 60, PayloadStack.list(
-                            SFBlocks.steelWall, 5),
-                            1),
-                    new SpacePlan(SFUnitTypes.air4, 45 * 60, PayloadStack.list(
-                            SFBlocks.steelWall, 5),
-                            2)
-
+                    new SpacePlan(SFUnitTypes.air1, 45 * 60,
+                            Seq.with(),0)
+                            .withItems(ItemStack.with(Items.silicon, 60, Items.titanium, 100, SFItems.waveSteel, 80)),
+                    new SpacePlan(SFUnitTypes.air2, 45 * 60,
+                            Seq.with(),0)
+                            .withItems(ItemStack.with(SFItems.nanoCore, 60)),
+                    new SpacePlan(SFUnitTypes.air3, 45 * 60,
+                            Seq.with(),1)
+                            .withItems(ItemStack.with(Items.titanium, 20)),
+                    new SpacePlan(SFUnitTypes.air4, 45 * 60,
+                            Seq.with(new PayloadStack(SFBlocks.steelWall,2)),2)
+                            .withItems(ItemStack.with(Items.silicon, 20))
             );
             droneType = SFUnitTypes.synthesizer;
             //new UnitPlan(SFUnitTypes.ship21, 60* 45f,
