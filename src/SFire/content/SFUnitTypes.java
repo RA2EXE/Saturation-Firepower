@@ -32,6 +32,7 @@ import mindustry.graphics.Pal;
 import mindustry.graphics.Trail;
 import mindustry.type.*;
 import mindustry.type.unit.*;
+import mindustry.type.weapons.BuildWeapon;
 import mindustry.type.weapons.PointDefenseWeapon;
 import mindustry.type.weapons.RepairBeamWeapon;
 import mindustry.world.meta.*;
@@ -106,14 +107,15 @@ public class SFUnitTypes {
     //hover
     hover1, hover2, hover3, hover4, hover5, hover6,
     //spaceForce
+    rat, cox,
     drift, ionize, synthesizer,
     ship11, ship12, ship13,
     ship21, ship22, ship23,
     ship31, ship32, ship33,
     ship41, ship42, ship43,
-    geoHammer,
-    //special force + flagship*/
-    farmer, carrier, flamer, thunder, banisher, hammer, tau, omega, terrascape,
+    //special force*/
+    farmer, carrier, flamer, thunder, banisher, hammer, tau, omega,
+    terrascape, geoHammer,
     //campaign only
     utv, utvA, utvC, utvD, utvM,
     //drones
@@ -2410,6 +2412,7 @@ public class SFUnitTypes {
             );
         }};
 
+        //region 高T
         liXian = new UnitType("ordinance") {{
             constructor = UnitTypes.reign.constructor;
             researchCostMultiplier = 0.1f;
@@ -3845,7 +3848,8 @@ public class SFUnitTypes {
                     }}
             );
         }};
-
+        //endregion
+        //region 正规军
         tank1 = new UnitType("vanguard") {{
             constructor = UnitTypes.stell.constructor;
             omniMovement = false;
@@ -7119,7 +7123,58 @@ public class SFUnitTypes {
                     }}
             );
         }};
+        //endregion
+        //region 空天军
+        rat = new UnitType("rat"){{
+            constructor = UnitTypes.gamma.constructor;
+            outlineColor = SFColor.darkOutline;
+            coreUnitDock = true;
+            aiController = BuilderAI::new;
 
+            lowAltitude = true;
+            flying = true;
+            rotateSpeed = 10;
+            speed = 4.6f;
+            drag = 0.02f;
+            accel = 0.03f;
+            hitSize = 20;
+
+            buildRange = 180;
+            buildSpeed = 1.5f;
+            drawBuildBeam = false;
+            weapons.add(new BuildWeapon("build-weapon"){{
+                rotate = true;
+                rotateSpeed = 7f;
+                x = 16/4f;
+                y = 16/4f;
+                layerOffset = -0.001f;
+                shootY = 3f;
+            }});
+
+            mineBeamOffset = 17;
+            mineWalls = true;
+            itemCapacity = 150;
+            mineRange = 64;
+            mineTier = 4;
+            mineSpeed = 6;
+
+            health = 650;
+            engineOffset = 14f;
+            engineSize = 3.5f;
+            /*abilities.add(new StatusFieldAbility(SFStatusEffects.fastBuild, 300, 360, 90) {{
+                applyEffect = Fx.heal;
+                activeEffect = new WaveEffect() {{
+                    sides = 6;
+                    lifetime = 60;
+                    sizeTo = 90;
+                    strokeFrom = 2f;
+                    colorTo = colorFrom = Pal.heal;
+                    interp = Interp.circleOut;
+                }};
+            }});*/
+
+
+        }};
         drift = new UnitType("drift"){{
             constructor = UnitTypes.mega.constructor;
             defaultCommand = UnitCommand.repairCommand;
@@ -7171,7 +7226,7 @@ public class SFUnitTypes {
             hitSize = 18f;
 
             rotateSpeed = 6f;
-            speed = 12 /7.5f;
+            speed = 20 /7.5f;
             drag = 0.02f;
             accel = 0.03f;
 
@@ -7180,7 +7235,9 @@ public class SFUnitTypes {
             mineBeamOffset = 46/4f;
             mineTier = 5;
             mineSpeed = 3;
+            mineFloor = false;
             mineWalls = true;
+            mineItems.add(SFItems.chromium,SFItems.rubidium);
 
             engineOffset = 48/4f;
             engineSize = 3f;
@@ -7214,6 +7271,17 @@ public class SFUnitTypes {
             setEnginesMirror(
                     new UnitEngine(-8f, -11, 2.2f, 225),
                     new UnitEngine(-11f, -4, 2.5f, 225));
+
+            parts.add(new ShapePart() {{
+                color = Pal.accent;
+                y = 21/4f;
+                layer = Layer.buildBeam;
+                circle = false;
+                sides = 4;
+                hollow = false;
+                radius = 1.5f;
+                rotateSpeed = 0.2f;
+            }});
 
             weapons.add(new RepairBeamWeapon(name("synthesizer-heal")) {{
                 mirror = false;
@@ -7450,225 +7518,9 @@ public class SFUnitTypes {
                     copyMirror(spacePoint,-68/4f,-96/4f)
             );
         }};
+        //endregion
 
-
-        geoHammer = new UnitType("geological-hammer"){{
-            constructor = UnitTypes.stell.constructor;
-            outlineColor = SFColor.darkOutline;
-            hovering = true;
-            canDrown = false;
-            flying = false;
-            squareShape = true;
-            omniMovement = false;
-            rotateMoveFirst = false;
-
-            rotateSpeed = 0.5f;
-            speed = 0.6f;
-            drag = 0.07f;
-            accel = 0.08f;
-            hitSize = 90;
-            faceTarget = false;
-            treadRects = new Rect[]{new Rect(-264, -368, 124, 736)};
-            treadFrames = 8;
-
-            health = 76000f;
-            armor = 12;
-            weapons.add(new Weapon(name("geological-hammer-weapon")){{
-                rotate = true;
-                rotateSpeed = 0.35f;
-                reload = 160+80;
-                shootCone = 60;
-                recoil = 0;
-                x = 0;
-                y = 0;
-                mirror = false;
-                layerOffset = 0.01f;
-                shootSound = Sounds.shootMissileLarge;
-                maxShootVelocity = 0;
-                //y-162,x130
-                shootWarmupSpeed = 1/60f;
-                linearWarmup = true;
-                minWarmup = 0.95f;
-                for (int i=0; i<3; i++){
-                    int fi = i;//012
-                    parts.add(new RegionPart("-missile"){{
-                        x = 130/4f * (fi <= 1 ? fi : -1);
-                        y = -162/4f;
-                        recoilIndex = fi;
-                        progress = PartProgress.reload.curve(Interp.pow2In);
-                        colorTo = new Color(1f, 1f, 1f, 0f);
-                        color = Color.white;
-                        mixColorTo = SFColor.tayrDark;
-                        mixColor = new Color(1f, 1f, 1f, 0f);
-
-                        outlineColor = SFColor.darkOutline;
-                        under = true;
-                        layerOffset = -0.001f;
-                        moves.add(
-                                new PartMove(PartProgress.warmup.curve(Interp.pow5Out), 0f, 310/4f, 0f),
-                                new PartMove(PartProgress.recoil.curve(Interp.pow2In), 0, -310/4f, 0)
-                        );
-                    }});
-                }
-                recoils = 3;
-                shootY = 240/4f;
-                shoot = new ShootBarrel(){{
-                    firstShotDelay = 40f;
-                    barrels = new float[]{
-                            0,0,0,
-                            130/4f,0,0,
-                            -130/4f,0,0
-                    };
-                    shots = 3;
-                    shotDelay = 40;
-                }};
-                bullet = new BulletType() {{
-                    keepVelocity = false;
-                    collidesAir = true;
-                    hitShake = 18;
-                    speed = 0;
-                    hitColor = SFColor.tayrDark;
-                    smokeEffect = Fx.shootSmokeMissileColor;
-                    shootEffect = new Effect(20f, 200f, e -> {
-                        for(int i = 0; i < 2; i++){
-                            color(i == 0 ? SFColor.tayrDark : SFColor.tayrLight);
-                            float m = i == 0 ? 1f : 0.5f;
-
-                            for(int j = 0; j < 5; j++){
-                                float rot = e.rotation + Mathf.randomSeedRange(e.id + j, 50f);
-                                float w = 23f * e.fout() * m;
-                                Drawf.tri(e.x, e.y, w, (80f + Mathf.randomSeedRange(e.id + j, 40f)) * m, rot);
-                                Drawf.tri(e.x, e.y, w, 20f * m, rot + 180f);
-                            }
-                        }
-                    });
-
-                    spawnUnit = new MissileUnitType("geological-hammer-missile") {{
-                        outlineColor = SFColor.darkOutline;
-                        missileAccelTime = 100;
-                        homingDelay = 120 +60;
-                        speed = 7f;
-                        lifetime = 1200;
-                        rotateSpeed = 1.2f;
-
-                        hitSize = 26;
-                        health = 2000;
-
-                        targetAir = true;
-                        collidesAir = true;
-                        drawCell = true;
-                        deathSound = SFSounds.explosionbig;
-                        engineColor = trailColor = SFColor.tayrDark;
-                        trailLength = 50;
-                        engineLayer = 110;
-                        engineOffset = 24;
-                        engineSize = 6;
-                        abilities.add(new MoveEffectAbility() {{
-                            rotateEffect = true;
-                            minVelocity = 3f;
-                            interval = 10;
-                            y = -9;
-                            effect = new Effect(15, e -> {
-                                color(SFColor.tayrDark);
-                                for (int s : new int[]{1, -1}) {
-                                    Drawf.tri(e.x, e.y, 20f * e.fout(Interp.slope), 80f * e.fout(Interp.slope), e.rotation + s * 135);
-                                }
-                            });
-                        }});
-                        abilities.add(new MoveEffectAbility() {{
-                            rotateEffect = true;
-                            minVelocity = 3f;
-                            interval = 10;
-                            y = -9;
-                            effect = Fx.missileTrailSmoke;
-                            color = SFColor.tayrDark;
-                        }});
-                        maxRange = 45;
-                        weapons.add(new Weapon() {{
-                            reload = 60;
-                            x = 0;
-                            mirror = false;
-                            rotate = true;
-                            shake = 10;
-                            shootSound = Sounds.none;
-                            shootOnDeath = true;
-                            shootCone = 360;
-                            bullet = new BulletType(0, 180) {{
-                                killShooter = true;
-                                instantDisappear = true;
-                                splashDamageRadius = 120;
-                                splashDamage = 12000;
-
-                                status = SFStatusEffects.skewed;
-                                statusDuration = 300;
-
-                                hitSound = Sounds.explosionTitan;
-                                hitSoundVolume = 8;
-                                hitShake = 15;
-
-                                shootEffect = new WrapEffect(Fx.scatheExplosion, SFColor.tayrLight);
-                                smokeEffect = despawnEffect = Fx.none;
-                                hitEffect = new MultiEffect(
-                                        new ParticleEffect() {{
-                                            particles = 9;
-                                            length = 100;
-                                            interp = Interp.pow10Out;
-                                            sizeFrom = 12;
-                                            sizeInterp = Interp.pow10In;
-                                            lifetime = 120f;
-                                            colorFrom = SFColor.tayrDark.cpy().a(0.5f);
-                                            colorTo = SFColor.tayrDark;
-                                        }},
-                                        new ParticleEffect() {{
-                                            particles = 21;
-                                            length = 88;
-                                            baseLength = 20;
-                                            interp = Interp.pow10Out;
-                                            sizeFrom = 18;
-                                            sizeInterp = Interp.pow5In;
-                                            lifetime = 160f;
-                                            layer = 120;
-                                            colorFrom = SFColor.tayrDark.cpy().a(0.5f);
-                                            colorTo = SFColor.smoke.cpy().a(0.3f);
-                                        }},
-                                        new ParticleEffect() {{
-                                            particles = 21;
-                                            length = 83;
-                                            baseLength = 20;
-                                            interp = Interp.pow10Out;
-                                            line = true;
-                                            lenFrom = 66;
-                                            strokeFrom = 7;
-                                            strokeTo = 5;
-                                            sizeInterp = Interp.pow5In;
-                                            lifetime = 60;
-                                            colorFrom = SFColor.tayrDark.cpy().a(0.55f);
-                                            colorTo = SFColor.tayrDark;
-                                        }},
-                                        new WaveEffect(){{
-                                            lifetime = 40;
-                                            sizeTo = 140;
-                                            interp = Interp.circleOut;
-                                            strokeFrom = 16;
-                                            colorFrom = SFColor.tayrDark;
-                                            colorTo = SFColor.tayrLight;
-                                        }},
-                                        new WaveEffect(){{
-                                            lifetime = 11;
-                                            sizeTo = 160;
-                                            strokeFrom = 36;
-                                            colorFrom = SFColor.tayrDark.cpy().a(0.8f);
-                                            colorTo = SFColor.tayrLight.cpy().a(0);
-                                        }}
-                                );
-                            }};
-                        }});
-                    }};
-                }};
-            }});
-        }};
-
-
+        //region 特种
         farmer = new UnitType("farmer") {{
             constructor = UnitTypes.mega.constructor;
             flying = true;
@@ -7692,7 +7544,7 @@ public class SFUnitTypes {
             mineSpeed = 11;
             mineTier = 4;
             mineRange = range =70;
-            mineItems.add(SFItems.chromium,SFItems.rubidium);
+            mineItems.add(SFItems.strontium, SFItems.chromium, SFItems.rubidium);
             trailLength = 6;
             engineSize = 2.8f;
             engineOffset = 16;
@@ -8833,6 +8685,222 @@ public class SFUnitTypes {
 
             );
         }};
+        geoHammer = new UnitType("geological-hammer"){{
+            constructor = UnitTypes.stell.constructor;
+            outlineColor = SFColor.darkOutline;
+            hovering = true;
+            canDrown = false;
+            flying = false;
+            squareShape = true;
+            omniMovement = false;
+            rotateMoveFirst = false;
+
+            rotateSpeed = 0.5f;
+            speed = 0.6f;
+            drag = 0.07f;
+            accel = 0.08f;
+            hitSize = 90;
+            faceTarget = false;
+            treadRects = new Rect[]{new Rect(-264, -368, 124, 736)};
+            treadFrames = 8;
+
+            health = 76000f;
+            armor = 12;
+            weapons.add(new Weapon(name("geological-hammer-weapon")){{
+                rotate = true;
+                rotateSpeed = 0.35f;
+                reload = 160+80;
+                shootCone = 60;
+                recoil = 0;
+                x = 0;
+                y = 0;
+                mirror = false;
+                layerOffset = 0.01f;
+                shootSound = Sounds.shootMissileLarge;
+                maxShootVelocity = 0;
+                //y-162,x130
+                shootWarmupSpeed = 1/60f;
+                linearWarmup = true;
+                minWarmup = 0.95f;
+                for (int i=0; i<3; i++){
+                    int fi = i;//012
+                    parts.add(new RegionPart("-missile"){{
+                        x = 130/4f * (fi <= 1 ? fi : -1);
+                        y = -162/4f;
+                        recoilIndex = fi;
+                        progress = PartProgress.reload.curve(Interp.pow2In);
+                        colorTo = new Color(1f, 1f, 1f, 0f);
+                        color = Color.white;
+                        mixColorTo = SFColor.tayrDark;
+                        mixColor = new Color(1f, 1f, 1f, 0f);
+
+                        outlineColor = SFColor.darkOutline;
+                        under = true;
+                        layerOffset = -0.001f;
+                        moves.add(
+                                new PartMove(PartProgress.warmup.curve(Interp.pow5Out), 0f, 310/4f, 0f),
+                                new PartMove(PartProgress.recoil.curve(Interp.pow2In), 0, -310/4f, 0)
+                        );
+                    }});
+                }
+                recoils = 3;
+                shootY = 240/4f;
+                shoot = new ShootBarrel(){{
+                    firstShotDelay = 40f;
+                    barrels = new float[]{
+                            0,0,0,
+                            130/4f,0,0,
+                            -130/4f,0,0
+                    };
+                    shots = 3;
+                    shotDelay = 40;
+                }};
+                bullet = new BulletType() {{
+                    keepVelocity = false;
+                    collidesAir = true;
+                    hitShake = 18;
+                    speed = 0;
+                    hitColor = SFColor.tayrDark;
+                    smokeEffect = Fx.shootSmokeMissileColor;
+                    shootEffect = new Effect(20f, 200f, e -> {
+                        for(int i = 0; i < 2; i++){
+                            color(i == 0 ? SFColor.tayrDark : SFColor.tayrLight);
+                            float m = i == 0 ? 1f : 0.5f;
+
+                            for(int j = 0; j < 5; j++){
+                                float rot = e.rotation + Mathf.randomSeedRange(e.id + j, 50f);
+                                float w = 23f * e.fout() * m;
+                                Drawf.tri(e.x, e.y, w, (80f + Mathf.randomSeedRange(e.id + j, 40f)) * m, rot);
+                                Drawf.tri(e.x, e.y, w, 20f * m, rot + 180f);
+                            }
+                        }
+                    });
+
+                    spawnUnit = new MissileUnitType("geological-hammer-missile") {{
+                        outlineColor = SFColor.darkOutline;
+                        missileAccelTime = 100;
+                        homingDelay = 120 +60;
+                        speed = 7f;
+                        lifetime = 1200;
+                        rotateSpeed = 1.2f;
+
+                        hitSize = 26;
+                        health = 2000;
+
+                        targetAir = true;
+                        collidesAir = true;
+                        drawCell = true;
+                        deathSound = SFSounds.explosionbig;
+                        engineColor = trailColor = SFColor.tayrDark;
+                        trailLength = 50;
+                        engineLayer = 110;
+                        engineOffset = 24;
+                        engineSize = 6;
+                        abilities.add(new MoveEffectAbility() {{
+                            rotateEffect = true;
+                            minVelocity = 3f;
+                            interval = 10;
+                            y = -9;
+                            effect = new Effect(15, e -> {
+                                color(SFColor.tayrDark);
+                                for (int s : new int[]{1, -1}) {
+                                    Drawf.tri(e.x, e.y, 20f * e.fout(Interp.slope), 80f * e.fout(Interp.slope), e.rotation + s * 135);
+                                }
+                            });
+                        }});
+                        abilities.add(new MoveEffectAbility() {{
+                            rotateEffect = true;
+                            minVelocity = 3f;
+                            interval = 10;
+                            y = -9;
+                            effect = Fx.missileTrailSmoke;
+                            color = SFColor.tayrDark;
+                        }});
+                        maxRange = 45;
+                        weapons.add(new Weapon() {{
+                            reload = 60;
+                            x = 0;
+                            mirror = false;
+                            rotate = true;
+                            shake = 10;
+                            shootSound = Sounds.none;
+                            shootOnDeath = true;
+                            shootCone = 360;
+                            bullet = new BulletType(0, 180) {{
+                                killShooter = true;
+                                instantDisappear = true;
+                                splashDamageRadius = 120;
+                                splashDamage = 12000;
+
+                                status = SFStatusEffects.skewed;
+                                statusDuration = 300;
+
+                                hitSound = Sounds.explosionTitan;
+                                hitSoundVolume = 8;
+                                hitShake = 15;
+
+                                shootEffect = new WrapEffect(Fx.scatheExplosion, SFColor.tayrLight);
+                                smokeEffect = despawnEffect = Fx.none;
+                                hitEffect = new MultiEffect(
+                                        new ParticleEffect() {{
+                                            particles = 9;
+                                            length = 100;
+                                            interp = Interp.pow10Out;
+                                            sizeFrom = 12;
+                                            sizeInterp = Interp.pow10In;
+                                            lifetime = 120f;
+                                            colorFrom = SFColor.tayrDark.cpy().a(0.5f);
+                                            colorTo = SFColor.tayrDark;
+                                        }},
+                                        new ParticleEffect() {{
+                                            particles = 21;
+                                            length = 88;
+                                            baseLength = 20;
+                                            interp = Interp.pow10Out;
+                                            sizeFrom = 18;
+                                            sizeInterp = Interp.pow5In;
+                                            lifetime = 160f;
+                                            layer = 120;
+                                            colorFrom = SFColor.tayrDark.cpy().a(0.5f);
+                                            colorTo = SFColor.smoke.cpy().a(0.3f);
+                                        }},
+                                        new ParticleEffect() {{
+                                            particles = 21;
+                                            length = 83;
+                                            baseLength = 20;
+                                            interp = Interp.pow10Out;
+                                            line = true;
+                                            lenFrom = 66;
+                                            strokeFrom = 7;
+                                            strokeTo = 5;
+                                            sizeInterp = Interp.pow5In;
+                                            lifetime = 60;
+                                            colorFrom = SFColor.tayrDark.cpy().a(0.55f);
+                                            colorTo = SFColor.tayrDark;
+                                        }},
+                                        new WaveEffect(){{
+                                            lifetime = 40;
+                                            sizeTo = 140;
+                                            interp = Interp.circleOut;
+                                            strokeFrom = 16;
+                                            colorFrom = SFColor.tayrDark;
+                                            colorTo = SFColor.tayrLight;
+                                        }},
+                                        new WaveEffect(){{
+                                            lifetime = 11;
+                                            sizeTo = 160;
+                                            strokeFrom = 36;
+                                            colorFrom = SFColor.tayrDark.cpy().a(0.8f);
+                                            colorTo = SFColor.tayrLight.cpy().a(0);
+                                        }}
+                                );
+                            }};
+                        }});
+                    }};
+                }};
+            }});
+        }};
+        //endregion
 
         utv = new TankUnitType("UTV") {{
             constructor = UnitTypes.stell.constructor;

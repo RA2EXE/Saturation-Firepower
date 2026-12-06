@@ -1,4 +1,4 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.power;
 
 import arc.*;
 import arc.math.*;

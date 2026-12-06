@@ -1,4 +1,4 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.transportation;
 
 import arc.Core;
 import mindustry.game.Team;
@@ -8,7 +8,6 @@ import mindustry.world.Block;
 import mindustry.world.Tile;
 import mindustry.world.blocks.storage.CoreBlock;
 import mindustry.world.meta.Stat;
-import mindustry.world.meta.StatCat;
 
 import static mindustry.Vars.*;
 

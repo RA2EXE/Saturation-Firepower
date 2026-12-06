@@ -1,6 +1,5 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.power;
 
-import SFire.content.*;
 import arc.graphics.Color;
 import arc.math.*;
 import arc.struct.*;

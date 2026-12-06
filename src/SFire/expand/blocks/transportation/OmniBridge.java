@@ -1,4 +1,4 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.transportation;
 
 import arc.func.Boolf;
 import arc.graphics.Color;

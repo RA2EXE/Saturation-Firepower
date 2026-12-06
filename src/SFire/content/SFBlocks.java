@@ -1,6 +1,12 @@
 package SFire.content;
 
-import SFire.expand.blocks.*;
+import SFire.expand.blocks.defense.AccelTurret;
+import SFire.expand.blocks.defense.EnhancedPowerTurret;
+import SFire.expand.blocks.defense.ExplodeWall;
+import SFire.expand.blocks.defense.MemoryWall;
+import SFire.expand.blocks.power.GasTurbineGenerator;
+import SFire.expand.blocks.produce.PressureDrill;
+import SFire.expand.blocks.transportation.SFCore;
 import SFire.expand.bullets.*;
 
 import arc.Core;
@@ -782,7 +788,7 @@ public class SFBlocks {
                 hitSoundVolume = 3;
                 hitShake = 5;
                 hitEffect = new MultiEffect(Fx.blockExplosionSmoke, Fx.bigShockwave,
-                    SFFx.TriExplosion(30,8,38,95, 36, Pal.lighterOrange.cpy().a(0.5f)),
+                    SFFx.TriExplosion(30,8,38,95, 40, Pal.lighterOrange.cpy().a(0.5f)),
                     SFFx.TriExplosion(30,8,35,80, 24, Pal.lighterOrange)
                 );
                 despawnEffect = new MultiEffect(
@@ -3020,7 +3026,7 @@ public class SFBlocks {
             ambientSound = Sounds.loopSteam;
             ambientSoundVolume = 0.02f;
         }};
-        gasTurbine = new GasTurbineGenerator("gas-turbine"){{
+        gasTurbine = new GasTurbineGenerator("gas-turbine") {{
             size = 2;
             health = 350;
             hasLiquids = true;
@@ -6020,7 +6026,7 @@ public class SFBlocks {
                                     waveStroke = 8;
                                     waveColor = Pal.surgeAmmoBack;
                                 }},
-                                SFFx.TriExplosion(35,3,35,45,15,hitColor)
+                                SFFx.TriExplosion(35,3,35,45,18,hitColor)
                         );
                         despawnEffect = Fx.flakExplosionBig;
                     }},
@@ -7521,7 +7527,7 @@ public class SFBlocks {
                         hitSound = SFSounds.explosionbig;
                         hitSoundVolume = 0.8f;
                         hitShake = 3;
-                        hitEffect = SFFx.TriExplosion(30,4,22,50,7,hitColor);
+                        hitEffect = SFFx.TriExplosion(30,4,30,55,30,hitColor);
                         despawnEffect = Fx.bigShockwave;
                         lightColor = Pal.surgeAmmoFront;
                         lightning = 2;
@@ -8994,7 +9000,7 @@ public class SFBlocks {
                                 waveRad = 70;
                                 waveLife = 18;
                             }};
-                            despawnEffect = SFFx.TriExplosion(22,5,25,105,5,hitColor);
+                            despawnEffect = SFFx.TriExplosion(22,5,25,105,50,hitColor);
                         }};
                     }},
                     SFItems.discFabric, new PowerupBullet(8,2250,"sfire-mod-arrow-bullet"){{
@@ -9639,7 +9645,8 @@ public class SFBlocks {
                         shootEffect = Fx.shootBigColor;
                         smokeEffect = Fx.smokeCloud;
                         hitEffect = new MultiEffect(
-                                SFFx.TriExplosion(26, 6, 30, 40, 20, hitColor),
+                                SFFx.TriExplosion(26, 3, 30, 30, 60, hitColor),
+                                SFFx.TriExplosion(26, 3, 40, 55, 30, Pal.surgeAmmoFront),
                                 new WaveEffect() {{
                                     lifetime = 40;
                                     interp = Interp.circleOut;
@@ -9654,6 +9661,7 @@ public class SFBlocks {
                         splashDamage = 95;
                         splashDamageRadius = 75;
                         shieldDamageMultiplier = 5f;
+
                         drag = -0.05f;
                         lifetime = 54;
                         rangeChange = 73;
@@ -9697,12 +9705,13 @@ public class SFBlocks {
                         despawnEffect = Fx.none;
                         fragBullets = 3;
                         fragRandomSpread = 45;
-                        fragBullet = new PowerupBullet(4.5f,65,"sfire-mod-arrow-bullet"){{
+                        fragBullet = new PowerupBullet(3,130,"sfire-mod-arrow-bullet"){{
                             shieldDamageMultiplier = 5f;
-                            damageUp = 5;
-                            maxDamageMultiplier = 15;
+                            damageUp = 3;
+                            maxDamageMultiplier = -1;
+
                             lifetime = 20;
-                            accel = 0.05f;
+                            drag = -0.05f;
                             absorbable = hittable = false;
                             status = SFStatusEffects.breakdown;
                             statusDuration = 180;

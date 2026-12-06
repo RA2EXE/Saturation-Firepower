@@ -1,6 +1,16 @@
 package SFire.content;
 
-import SFire.expand.blocks.*;
+import SFire.expand.blocks.power.FusionGenerator;
+import SFire.expand.blocks.power.GasTurbineGenerator;
+import SFire.expand.blocks.power.SolarArray;
+import SFire.expand.blocks.produce.BeamCrusher;
+import SFire.expand.blocks.produce.Formula;
+import SFire.expand.blocks.produce.IonDrill;
+import SFire.expand.blocks.produce.MutilCrafter;
+import SFire.expand.blocks.transportation.GasTank;
+import SFire.expand.blocks.transportation.OmniBridge;
+import SFire.expand.blocks.transportation.OmniLiquidBridge;
+import SFire.expand.blocks.units.SpaceFactory;
 import arc.graphics.Color;
 import arc.math.Interp;
 import arc.math.Mathf;
@@ -17,7 +27,6 @@ import mindustry.world.blocks.distribution.*;
 import mindustry.world.blocks.liquid.*;
 import mindustry.world.blocks.power.*;
 import mindustry.world.blocks.production.*;
-import mindustry.world.blocks.units.UnitAssembler;
 import mindustry.world.blocks.units.UnitAssemblerModule;
 import mindustry.world.blocks.units.UnitFactory;
 import mindustry.world.consumers.*;
@@ -42,6 +51,7 @@ public class SFspaceBlock {
     electrolyzer, gravityAssembler, ionPlanter, spectrumWaver,
     //power
     oxiGenerator, chemGenerator, solarArray,
+    fusionReactor,
     //turret
     //defense
 
@@ -224,6 +234,33 @@ public class SFspaceBlock {
             baseExplosiveness = 1.5f;
             powerProduction = 1;
         }};
+        fusionReactor = new FusionGenerator("fusion-reactor"){{
+            health = 16000;
+            armor = 20;
+            size = 6;
+            requirements(Category.power, with(SFItems.chromium,100, SFItems.tayrAlloy,360));
+
+            hasPower = hasLiquids = true;
+            hasItems = false;
+            liquidCapacity = 500;
+
+            warmupSpeed = 0.01f;
+            powerProduction = (3000+1400)/60f;
+            extraGen = 4000/60f;
+            consumeLiquid(Liquids.hydrogen, 140 /60f);
+            outputLiquid = new LiquidStack(Liquids.nitrogen, 0.6f);
+
+            drawer = new DrawMulti(new DrawRegion("-bottom"),
+                    new DrawLiquidTile(Liquids.hydrogen),
+                    new DrawPlasma() {{
+                        plasma1 = SFColor.tayrLight;
+                        plasma2 = SFColor.tayrDark;
+                    }},
+                    new DrawLiquidTile(Liquids.nitrogen),
+                    new DrawDefault(),
+                    new FusionDrawer()
+            );
+        }};
         //endregion
         //region drill
         ozoDrill = new BeamDrill("ozone-drill") {{
@@ -311,20 +348,20 @@ public class SFspaceBlock {
             formulas.add(
                     new Formula() {{
                         inputs.add(
-                                new ConsumeItems(with(Items.silicon, 4, Items.titanium, 4)),
-                                new ConsumePower(3f, 0, false)
+                                new ConsumeItems(with(Items.silicon, 5, Items.titanium, 5)),
+                                new ConsumePower(5f, 0, false)
                         );
-                        outputItems = Seq.with(new ItemStack(SFItems.siliSteel, 6));
-                        craftTime = 2 * 80f;
+                        outputItems = Seq.with(new ItemStack(SFItems.siliSteel, 7));
+                        craftTime = 2 * 100f;
                         craftEffect = new WrapEffect(Fx.smeltsmoke, outputItems.get(0).item.color);
                     }},
                     new Formula() {{
                         inputs.add(
-                                new ConsumeItems(with(Items.lead, 4, SFItems.chromium, 6)),
-                                new ConsumePower(3f, 0, false)
+                                new ConsumeItems(with(Items.lead, 5, SFItems.chromium, 7)),
+                                new ConsumePower(5f, 0, false)
                         );
-                        outputItems = Seq.with(new ItemStack(SFItems.waveSteel, 8));
-                        craftTime = 2 * 70f;
+                        outputItems = Seq.with(new ItemStack(SFItems.waveSteel, 10));
+                        craftTime = 2 * 110f;
                         craftEffect = new WrapEffect(Fx.smeltsmoke, outputItems.get(0).item.color);
                     }},
                     new Formula() {{
@@ -345,9 +382,7 @@ public class SFspaceBlock {
                     new DrawLiquidTile(Liquids.water),
                     new DrawFlame(),
                     new DrawDefault(),
-                    new DrawGlowRegion() {{
-                        layer = Layer.block + 0.01f;
-                    }}
+                    new DrawGlowRegion() {{layer = Layer.block + 0.01f;}}
             );
         }};
         irradiatedRefiner = new GenericCrafter("irradiated-refiner") {{
@@ -436,7 +471,7 @@ public class SFspaceBlock {
 
             craftTime = 60;
             consumeLiquid(Liquids.water, 30f / 60f);
-            consumePower(300 / 60f);
+            consumePower(400 / 60f);
             outputLiquids = LiquidStack.with(Liquids.ozone, 10f / 60, Liquids.hydrogen, 30f / 60);
 
             regionRotated1 = 3;
@@ -521,7 +556,7 @@ public class SFspaceBlock {
                     new Formula() {{
                         inputs.add(
                                 new ConsumeItems(with(SFItems.strontium, 2, Items.silicon, 5)),
-                                new ConsumePower(6f, 0, false)
+                                new ConsumePower(10f, 0, false)
                         );
                         outputItems = Seq.with(new ItemStack(SFItems.lens, 4));
                         craftTime = 6 * 60f;
@@ -530,7 +565,7 @@ public class SFspaceBlock {
                     new Formula() {{
                         inputs.add(
                                 new ConsumeItems(with(Items.lead, 16, Items.titanium, 10, Items.silicon, 25, SFItems.strontium, 6)),
-                                new ConsumePower(10f, 0, false)
+                                new ConsumePower(16f, 0, false)
                         );
                         outputItems = Seq.with(new ItemStack(SFItems.tayrAlloy, 8));
                         craftTime = 8 * 60f;
@@ -539,7 +574,7 @@ public class SFspaceBlock {
                     new Formula() {{
                         inputs.add(
                                 new ConsumeItems(with(Items.lead, 20, SFItems.chromium, 12, SFItems.fermium, 8)),
-                                new ConsumePower(12f, 0, false)
+                                new ConsumePower(20f, 0, false)
                         );
                         outputItems = Seq.with(new ItemStack(SFItems.leipAlloy, 8));
                         craftTime = 8 * 60f;

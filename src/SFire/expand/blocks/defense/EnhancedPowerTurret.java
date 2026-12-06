@@ -1,4 +1,4 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.defense;
 
 import arc.math.*;
 import arc.struct.*;

@@ -1,6 +1,5 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.produce;
 
-import SFire.content.SFColor;
 import arc.*;
 import arc.graphics.*;
 import arc.graphics.g2d.*;

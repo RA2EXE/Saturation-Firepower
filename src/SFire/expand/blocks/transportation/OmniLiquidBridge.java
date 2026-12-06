@@ -1,4 +1,4 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.transportation;
 
 import mindustry.gen.Building;
 import mindustry.world.meta.BlockGroup;

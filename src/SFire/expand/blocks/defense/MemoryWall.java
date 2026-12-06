@@ -1,9 +1,8 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.defense;
 
 
 import SFire.content.SFItems;
 import arc.Core;
-import arc.math.Mathf;
 import arc.util.*;
 import mindustry.entities.Damage;
 import mindustry.gen.*;

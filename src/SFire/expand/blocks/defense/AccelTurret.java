@@ -1,4 +1,4 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.defense;
 
 import arc.Core;
 import arc.math.Mathf;
@@ -7,11 +7,8 @@ import arc.util.io.Writes;
 import mindustry.graphics.Pal;
 import mindustry.ui.Bar;
 import mindustry.world.blocks.defense.turrets.*;
-import mindustry.world.consumers.ConsumeLiquidFilter;
 import mindustry.world.meta.Stat;
 import mindustry.world.meta.StatCat;
-
-import static mindustry.Vars.tilesize;
 
 public class AccelTurret extends PowerTurret {
 

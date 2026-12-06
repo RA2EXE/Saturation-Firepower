@@ -1,4 +1,4 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.power;
 
 import arc.Core;
 import arc.graphics.g2d.Draw;

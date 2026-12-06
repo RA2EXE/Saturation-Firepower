@@ -1,4 +1,4 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.produce;
 
 import arc.Core;
 import arc.graphics.Color;

@@ -1,4 +1,4 @@
-package SFire.expand.blocks;
+package SFire.expand.blocks.units;
 
 import arc.*;
 import arc.graphics.*;
