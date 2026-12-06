@@ -102,7 +102,7 @@ public class FusionGenerator extends ImpactReactor{
             super.buildConfiguration(table);
 
             table.row();
-            String fusing = idx == 0 ? "[gray]" : "[stat]";
+            String fusing = idx == 0 ? "[white]" : "[stat]";
             table.button(fusing + Core.bundle.format("stat.fusionmode"), () -> configure(idx == 0 ? 1 : 0)).growX();
         }
 

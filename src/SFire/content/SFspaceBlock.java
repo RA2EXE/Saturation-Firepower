@@ -251,12 +251,22 @@ public class SFspaceBlock {
             outputLiquid = new LiquidStack(Liquids.nitrogen, 0.6f);
 
             drawer = new DrawMulti(new DrawRegion("-bottom"),
-                    new DrawLiquidTile(Liquids.hydrogen),
-                    new DrawPlasma() {{
-                        plasma1 = SFColor.tayrLight;
-                        plasma2 = SFColor.tayrDark;
+                    new DrawLiquidTile(Liquids.hydrogen){{alpha=0.7f;}},
+                    new DrawCrucibleFlame() {{
+                        midColor = Color.sky;
+                        flameColor = Color.sky.cpy().a(0.6f);
+                        flameRad = 3.5f;
+                        circleSpace = 6;
+                        circleStroke = 1.5f;
+                        flameRadiusScl = 10;
+                        flameRadiusMag = 6;
+                        particles = 45;
+                        particleLife = 50;
+                        particleRad = 20;
+                        particleSize = 1.5f;
+                        rotateScl = 10f;
                     }},
-                    new DrawLiquidTile(Liquids.nitrogen),
+                    new DrawLiquidTile(Liquids.nitrogen){{alpha=0.3f;}},
                     new DrawDefault(),
                     new FusionDrawer()
             );
