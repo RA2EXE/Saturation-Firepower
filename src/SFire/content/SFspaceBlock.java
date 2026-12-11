@@ -10,6 +10,7 @@ import SFire.expand.blocks.produce.MutilCrafter;
 import SFire.expand.blocks.transportation.GasTank;
 import SFire.expand.blocks.transportation.OmniBridge;
 import SFire.expand.blocks.transportation.OmniLiquidBridge;
+import SFire.expand.blocks.transportation.SpaceCore;
 import SFire.expand.blocks.units.SpaceFactory;
 import arc.graphics.Color;
 import arc.math.Interp;
@@ -33,12 +34,14 @@ import mindustry.world.consumers.*;
 import mindustry.world.draw.*;
 import mindustry.world.meta.Attribute;
 import mindustry.world.meta.BlockFlag;
+import mindustry.world.modules.ItemModule;
 
 import static mindustry.type.ItemStack.with;
 
 public class SFspaceBlock {
     public static Block
     //storage两个核心+两种容器
+    core1, core2,
     //transport
     tiDuct, tiRouter, tiUnloader,
     spBridge, spBridgeLong,
@@ -47,10 +50,10 @@ public class SFspaceBlock {
     //drill大小离子钻、万向离子钻、墙钻
     ozoDrill, ionDrill, wallCrusher, metalCrusher,
     //crafter
-    vacuumFurnace, irradiatedRefiner, arcSynthesizer, phasesConverter,
+    vacuumFurnace, inductionMelter, irradiatedRefiner, arcSynthesizer, phasesConverter,
     electrolyzer, gravityAssembler, ionPlanter, spectrumWaver,
     //power
-    oxiGenerator, chemGenerator, solarArray,
+    oxiGenerator, chemGenerator, solarArray, rtgChamber,
     fusionReactor,
     //turret
     //defense
@@ -61,6 +64,27 @@ public class SFspaceBlock {
     ;
 
     public static void load() {
+        core1 = new SpaceCore("flight-core"){{
+            size = 3;
+            health = 6000;
+            armor = 20;
+            requirements(Category.effect, with(Items.titanium,800, Items.silicon,600, SFItems.chromium,350));
+
+            itemCapacity = 4000;
+            powerProduction = 2;
+            unitCapModifier = 5;
+        }};
+        core2 = new SpaceCore("space-core"){{
+            size = 5;
+            health = 12000;
+            armor = 50;
+            requirements(Category.effect, with(SFItems.waveSteel,2500, SFItems.nanoCore,1600, SFItems.fermium,1000));
+
+            itemCapacity = 13000;
+            powerProduction = 6;
+            unitCapModifier = 15;
+        }};
+
         //region transport
         tiDuct = new Duct("space-duct") {{
             health = 250;
@@ -87,6 +111,7 @@ public class SFspaceBlock {
         spBridge = new OmniBridge("space-bridge") {{
             health = 500;
             requirements(Category.distribution, with(Items.lead, 3, SFItems.waveSteel, 3));
+            itemCapacity = 15;
             //envRequired = Env.space;
             hasPower = false;
             range = 13;
@@ -100,6 +125,7 @@ public class SFspaceBlock {
             health = 1100;
             armor = 8;
             requirements(Category.distribution, with(SFItems.siliSteel, 3, SFItems.waveSteel, 6, SFItems.discFabric, 3));
+            itemCapacity = 30;
             //envRequired = Env.space;
             hasPower = false;
             pulse = true;
@@ -173,9 +199,9 @@ public class SFspaceBlock {
             health = 1200;
             size = 2;
             armor = 8;
-            requirements(Category.liquid, with(SFItems.siliSteel, 50, Items.titanium, 80));
+            requirements(Category.liquid, with(Items.titanium,80, SFItems.chromium,30, SFItems.siliSteel,50));
             liquidPadding = 6 / 4f;
-            liquidCapacity = 2500f;
+            liquidCapacity = 4000f;
             squareSprite = false;
             explosivenessScale = flammabilityScale = 1.25f;
         }};
@@ -234,21 +260,35 @@ public class SFspaceBlock {
             baseExplosiveness = 1.5f;
             powerProduction = 1;
         }};
+        rtgChamber = new ConsumeGenerator("rtg-chamber"){{
+            health = 600;
+            size = 2;
+            requirements(Category.power, with( Items.graphite,60, Items.silicon,50, SFItems.waveSteel,60));
+            hasItems = hasLiquids = true;
+            liquidCapacity = 60;
+            itemCapacity = 5;
+
+            powerProduction = 2.56f;
+            itemDuration = 220;
+            consume(new ConsumeItemRadioactive(1));
+            outputLiquid = new LiquidStack(Liquids.nitrogen,0.2f);
+        }};
         fusionReactor = new FusionGenerator("fusion-reactor"){{
             health = 16000;
             armor = 20;
             size = 6;
-            requirements(Category.power, with(SFItems.chromium,100, SFItems.tayrAlloy,360));
+            requirements(Category.power, with(Items.graphite,600, Items.silicon,550, SFItems.chromium,500, SFItems.nanoCore,500, SFItems.tayrAlloy,360));
 
             hasPower = hasLiquids = true;
             hasItems = false;
             liquidCapacity = 500;
 
-            warmupSpeed = 0.01f;
-            powerProduction = (3000+1400)/60f;
+            warmupSpeed = 0.005f;
+            consumePower(1800/60f);
+            powerProduction = (3000+1800)/60f;
             extraGen = 4000/60f;
             consumeLiquid(Liquids.hydrogen, 140 /60f);
-            outputLiquid = new LiquidStack(Liquids.nitrogen, 0.6f);
+            outputLiquid = new LiquidStack(Liquids.nitrogen, 48 /60f);
 
             drawer = new DrawMulti(new DrawRegion("-bottom"),
                     new DrawLiquidTile(Liquids.hydrogen){{alpha=0.7f;}},
@@ -359,7 +399,8 @@ public class SFspaceBlock {
                     new Formula() {{
                         inputs.add(
                                 new ConsumeItems(with(Items.silicon, 5, Items.titanium, 5)),
-                                new ConsumePower(5f, 0, false)
+                                new ConsumePower(3f, 0, false),
+                                new ConsumeLiquid(Liquids.ozone, 10 / 60f)
                         );
                         outputItems = Seq.with(new ItemStack(SFItems.siliSteel, 7));
                         craftTime = 2 * 100f;
@@ -368,7 +409,8 @@ public class SFspaceBlock {
                     new Formula() {{
                         inputs.add(
                                 new ConsumeItems(with(Items.lead, 5, SFItems.chromium, 7)),
-                                new ConsumePower(5f, 0, false)
+                                new ConsumePower(3f, 0, false),
+                                new ConsumeLiquid(Liquids.ozone, 10 / 60f)
                         );
                         outputItems = Seq.with(new ItemStack(SFItems.waveSteel, 10));
                         craftTime = 2 * 110f;
@@ -390,10 +432,49 @@ public class SFspaceBlock {
             ambientSound = Sounds.loopHum;
             drawer = new DrawMulti(new DrawRegion("-bottom"),
                     new DrawLiquidTile(Liquids.water),
+                    new DrawLiquidTile(Liquids.ozone),
                     new DrawFlame(),
                     new DrawDefault(),
                     new DrawGlowRegion() {{layer = Layer.block + 0.01f;}}
             );
+        }};
+        inductionMelter = new MutilCrafter("induction-melter") {{
+            size = 4;
+            health = 1400;
+            requirements(Category.crafting, with(Items.graphite,200, SFItems.chromium,300, SFItems.siliSteel,260, SFItems.nanoCore,150));
+            itemCapacity = 30;
+            hasLiquids = false;
+
+            formulas.add(
+                    new Formula() {{
+                        inputs.add(
+                                new ConsumeItems(with(SFItems.chromium, 3, SFItems.rubidium, 4)),
+                                new ConsumePower(11f, 0, false)
+                        );
+                        outputItems = Seq.with(new ItemStack(SFItems.siliSteel, 6));
+                        craftTime = 80f;
+                        craftEffect = new WrapEffect(Fx.smeltsmoke, outputItems.get(0).item.color);
+                    }},
+                    new Formula() {{
+                        inputs.add(
+                                new ConsumeItems(with(Items.titanium, 5, SFItems.chromium, 5)),
+                                new ConsumePower(13f, 0, false)
+                        );
+                        outputItems = Seq.with(new ItemStack(SFItems.waveSteel, 12));
+                        craftTime = 180f;
+                        craftEffect = new WrapEffect(Fx.smeltsmoke, outputItems.get(0).item.color);
+                    }},
+                    new Formula() {{
+                        inputs.add(
+                                new ConsumeItems(with(SFItems.waveSteel, 2, SFItems.fermium, 3)),
+                                new ConsumePower(20f, 0, false)
+                        );
+                        outputItems = Seq.with(new ItemStack(SFItems.leipAlloy, 5));
+                        craftTime = 160f;
+                        craftEffect = new WrapEffect(Fx.smeltsmoke, outputItems.get(0).item.color);
+                    }}
+            );
+            ambientSound = Sounds.loopElectricHum;
         }};
         irradiatedRefiner = new GenericCrafter("irradiated-refiner") {{
             size = 2;
@@ -561,6 +642,7 @@ public class SFspaceBlock {
             health = 1400;
             requirements(Category.crafting, with(Items.lead, 300, Items.silicon, 260, Items.thorium, 180, SFItems.siliSteel, 180));
             itemCapacity = 50;
+            liquidCapacity = 50;
 
             formulas.add(
                     new Formula() {{
@@ -627,6 +709,7 @@ public class SFspaceBlock {
             requirements(Category.crafting, with(Items.graphite, 360, SFItems.fermium, 170, SFItems.waveSteel, 260, SFItems.nanoCore, 150));
             hasPower = false;
             itemCapacity = 60;
+            liquidCapacity = 50;
 
             formulas.add(
                     new Formula() {{
@@ -727,8 +810,9 @@ public class SFspaceBlock {
             requirements(Category.units, with(Items.titanium,500, Items.silicon,300, SFItems.waveSteel,360));
 
             areaSize = 7 + 8 + 2;
-            consumePower(6f);
+            consumePower(12f);
             consumeLiquid(Liquids.ozone,20 /60f);
+            //consumeLiquid(SFLiquids.mixGas,30 /60f);
 
             plans.add(
                     new SpacePlan(SFUnitTypes.ship11, 55 * 60,
@@ -759,7 +843,7 @@ public class SFspaceBlock {
             armor = 10;
 
             buildTime = 120 * 60;
-            requirements(Category.units, with(SFItems.rubidium,1100, SFItems.crystalGallium,600, SFItems.leipAlloy,700));
+            requirements(Category.units, with(SFItems.rubidium,1100, SFItems.nanoCore,400, SFItems.discFabric,350, SFItems.leipAlloy,350));
             consumePower(6f);
         }};
     }

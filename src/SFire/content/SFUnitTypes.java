@@ -7231,6 +7231,7 @@ public class SFUnitTypes {
             accel = 0.03f;
 
             flying = true;
+            itemOffsetY = 4.5f;
             itemCapacity = 80;
             mineBeamOffset = 46/4f;
             mineTier = 5;

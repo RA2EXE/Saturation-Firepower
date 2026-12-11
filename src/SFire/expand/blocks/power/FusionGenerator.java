@@ -36,7 +36,7 @@ public class FusionGenerator extends ImpactReactor{
             build.idx = i;
         });
 
-        //drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawPlasma(), new FusionDrawer());
+        //drawer = new DrawMulti(一些基础的draw, new FusionDrawer());
     }
 
     @Override
@@ -45,7 +45,10 @@ public class FusionGenerator extends ImpactReactor{
         stats.remove(Stat.warmupTime);
 
         //stats.add(Stat.basePowerGeneration, powerGen * 60f, StatUnit.powerSecond);
-        stats.add(new Stat("fusionpowergeneration",StatCat.power), (powerGen+extraGen) * 60f, StatUnit.powerSecond);
+        stats.add(new Stat("fusionpowergeneration",StatCat.power), Strings.fixed((powerGen + extraGen) * 60f,0), StatUnit.powerSecond);
+        if(outputLiquid != null){
+            stats.add(Stat.output, StatValues.liquids(1f, outputLiquid));
+        }
     }
     @Override
     public void setBars(){
@@ -102,7 +105,7 @@ public class FusionGenerator extends ImpactReactor{
             super.buildConfiguration(table);
 
             table.row();
-            String fusing = idx == 0 ? "[white]" : "[stat]";
+            String fusing = idx == 0 ? "[green]" : "[stat]";
             table.button(fusing + Core.bundle.format("stat.fusionmode"), () -> configure(idx == 0 ? 1 : 0)).growX();
         }
 

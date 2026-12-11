@@ -684,6 +684,10 @@ public class SFBlocks {
         }};
 
         spaceFloor1 = new Floor("space-floor-1"){{
+        //spaceFloor1 = new BuildingFloor("space-floor-1"){{
+            //buildVisibility = BuildVisibility.campaignOnly;
+            //requirements(Category.defense, with(Items.titanium,18, SFItems.chromium,7));
+
             autotile = true;
             drawEdgeOut = false;
             drawEdgeIn = false;
