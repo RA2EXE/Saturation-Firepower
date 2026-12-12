@@ -10,6 +10,7 @@ import mindustry.content.Fx;
 import mindustry.game.*;
 import mindustry.graphics.*;
 import mindustry.type.*;
+import mindustry.ui.Bar;
 import mindustry.world.*;
 import mindustry.world.blocks.production.*;
 import mindustry.world.consumers.*;
@@ -56,6 +57,10 @@ public class IonDrill extends BeamDrill{
     @Override
     public void setBars(){
         super.setBars();
+        removeBar("drillspeed");
+        addBar("drillspeed", (IonDrillBuild e) ->
+                new Bar(() -> Core.bundle.format("bar.drillspeed", Strings.fixed(e.lastDrillSpeed * 60, 2)), () -> Pal.ammo, () -> e.warmup));
+
     }
 
     public int countOres(int cx, int cy, float r){

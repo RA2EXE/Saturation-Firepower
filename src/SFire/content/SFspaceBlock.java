@@ -268,10 +268,11 @@ public class SFspaceBlock {
             liquidCapacity = 60;
             itemCapacity = 5;
 
-            powerProduction = 2.56f;
+            powerProduction = 160/60f;
             itemDuration = 220;
             consume(new ConsumeItemRadioactive(1));
             outputLiquid = new LiquidStack(Liquids.nitrogen,0.2f);
+            drawer = new DrawMulti(new DrawDefault(),new DrawWarmupRegion());
         }};
         fusionReactor = new FusionGenerator("fusion-reactor"){{
             health = 16000;

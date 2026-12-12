@@ -15,6 +15,7 @@ public class AccelTurret extends PowerTurret {
     public AccelTurret(String name) {
         super(name);
     }
+    //TODO 尝试移植或者修改为盖特逻辑给单位武器
 
     //开火时每秒加速50%，最大300%
     public float accelMount = 0.5f;
