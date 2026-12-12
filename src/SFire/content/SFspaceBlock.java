@@ -71,18 +71,20 @@ public class SFspaceBlock {
             requirements(Category.effect, with(Items.titanium,800, Items.silicon,600, SFItems.chromium,350));
 
             itemCapacity = 4000;
-            powerProduction = 2;
+            powerProduction = 360 /60f;
             unitCapModifier = 5;
+            unitType = SFUnitTypes.rat;
         }};
         core2 = new SpaceCore("space-core"){{
             size = 5;
-            health = 12000;
+            health = 24000;
             armor = 50;
             requirements(Category.effect, with(SFItems.waveSteel,2500, SFItems.nanoCore,1600, SFItems.fermium,1000));
 
             itemCapacity = 13000;
-            powerProduction = 6;
+            powerProduction = 2500 /60f;
             unitCapModifier = 15;
+            unitType = SFUnitTypes.cox;
         }};
 
         //region transport
@@ -442,7 +444,7 @@ public class SFspaceBlock {
         inductionMelter = new MutilCrafter("induction-melter") {{
             size = 4;
             health = 1400;
-            requirements(Category.crafting, with(Items.graphite,200, SFItems.chromium,300, SFItems.siliSteel,260, SFItems.nanoCore,150));
+            requirements(Category.crafting, with(Items.graphite,200, SFItems.chromium,300, SFItems.tayrAlloy,260, SFItems.nanoCore,150));
             itemCapacity = 30;
             hasLiquids = false;
 
@@ -476,6 +478,16 @@ public class SFspaceBlock {
                     }}
             );
             ambientSound = Sounds.loopElectricHum;
+            drawer = new DrawMulti(
+                    new DrawDefault(),
+                    new DrawFlame() {{
+                        flameRadius = 2.5f;
+                        flameRadiusIn = 1.5f;
+                        flameRadiusMag = 1;
+                        flameRadiusInMag = 0.2f;
+                        flameColor = Color.valueOf("a8baf2A8");
+                    }}
+            );
         }};
         irradiatedRefiner = new GenericCrafter("irradiated-refiner") {{
             size = 2;

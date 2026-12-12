@@ -10078,9 +10078,12 @@ public class SFBlocks {
             shootCone = 60;
             shake = 5;
             rotateSpeed = 3;
-            reload = 80;
+            reload = 110;
             range = 620;
-            shootType = new BasicBulletType(4,2610,"sfire-mod-missile1"){{
+            shootType = new SizeDamageBullet(4,2160/2f,"sfire-mod-missile1"){{
+                sizeDamageMul = 1.5f;
+                basicSize = 24f;
+
                 underwater = true;
                 drag = -0.01f;
                 shrinkY = 0;
