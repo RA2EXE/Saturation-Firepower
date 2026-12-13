@@ -73,7 +73,7 @@ public class SFspaceBlock {
             itemCapacity = 4000;
             powerProduction = 360 /60f;
             unitCapModifier = 5;
-            unitType = SFUnitTypes.rat;
+            unitType = SFSpaceUnits.rat;
         }};
         core2 = new SpaceCore("space-core"){{
             size = 5;
@@ -84,7 +84,7 @@ public class SFspaceBlock {
             itemCapacity = 13000;
             powerProduction = 2500 /60f;
             unitCapModifier = 15;
-            unitType = SFUnitTypes.cox;
+            unitType = SFSpaceUnits.cox;
         }};
 
         //region transport
@@ -808,9 +808,9 @@ public class SFspaceBlock {
             requirements(Category.units, with(Items.titanium,160, Items.silicon,100, SFItems.chromium,110));
             consumePower(2.5f);
             plans = Seq.with(
-                    new UnitPlan(SFUnitTypes.drift, 15 *60, with(SFItems.chromium,45, Items.titanium,50, Items.silicon,60)),
-                    new UnitPlan(SFUnitTypes.ionize, 20 *60, with(SFItems.rubidium,45, Items.titanium,50, Items.silicon,60))
-                    //new UnitPlan(SFUnitTypes.),
+                    new UnitPlan(SFSpaceUnits.drift, 15 *60, with(SFItems.chromium,45, Items.titanium,50, Items.silicon,60)),
+                    new UnitPlan(SFSpaceUnits.ionize, 20 *60, with(SFItems.rubidium,45, Items.titanium,50, Items.silicon,60))
+                    //new UnitPlan(SFSpaceUnits.),
 
             );
         }};
@@ -828,17 +828,17 @@ public class SFspaceBlock {
             //consumeLiquid(SFLiquids.mixGas,30 /60f);
 
             plans.add(
-                    new SpacePlan(SFUnitTypes.ship11, 55 * 60,
+                    new SpacePlan(SFSpaceUnits.ship11, 55 * 60,
                             Seq.with(),0)
                             .withItems(ItemStack.with(Items.silicon,120, Items.titanium,200, SFItems.strontium,90)),
-                    new SpacePlan(SFUnitTypes.ship12, 80 * 60,
-                            Seq.with(new PayloadStack(SFUnitTypes.ship11,1)),1)
+                    new SpacePlan(SFSpaceUnits.ship12, 80 * 60,
+                            Seq.with(new PayloadStack(SFSpaceUnits.ship11,1)),1)
                             .withItems(ItemStack.with(SFItems.nanoCore, 60)),
-                    new SpacePlan(SFUnitTypes.ship13, 110 * 60,
-                            Seq.with(new PayloadStack(SFUnitTypes.ship11,1)),2)
+                    new SpacePlan(SFSpaceUnits.ship13, 110 * 60,
+                            Seq.with(new PayloadStack(SFSpaceUnits.ship11,1)),2)
                             .withItems(ItemStack.with(Items.titanium, 20))
             );
-            droneType = SFUnitTypes.synthesizer;
+            droneType = SFSpaceUnits.synthesizer;
         }};
         dockingStation = new UnitAssemblerModule("docking-station") {{
             size = 2;

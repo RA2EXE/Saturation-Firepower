@@ -2,6 +2,7 @@ package SFire;
 
 import SFire.content.*;
 
+import SFire.expand.unittype.EntityRegister;
 import arc.*;
 import arc.util.*;
 import mindustry.game.EventType;
@@ -38,7 +39,9 @@ public class SFireMod extends Mod {
         SFAttribute.load();
         SFItems.load();
         SFLiquids.load();
+        EntityRegister.load();
         SFUnitTypes.loadUnit();
+        SFSpaceUnits.loadUnit();
         SFBlocks.load();
         SFspaceBlock.load();
         SFOverride.load();
