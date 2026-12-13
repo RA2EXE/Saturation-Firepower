@@ -34,6 +34,7 @@ public class SFireMod extends Mod {
 
     @Override
     public void loadContent() {
+        EntityRegister.load();
         SFSounds.load();
         SFStatusEffects.load();
         SFAttribute.load();
