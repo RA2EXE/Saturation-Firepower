@@ -501,14 +501,14 @@ public class MutilCrafter extends Block {
                             if(r.outputLiquids != null) r.outputLiquids.each(stack -> row.add(StatValues.displayLiquid(stack.liquid, stack.amount * 60, true)).left().padRight(6f));
                         } else row.add("[red]N.[yellow]U.[blue]L.[green]L.[]").padRight(6f);
 
-                        row.add(StatUnit.seconds.localized()).padLeft(6f).padRight(12f);
+                        //row.add(StatUnit.seconds.localized()).padLeft(6f).padRight(12f);
+                        row.add(Strings.autoFixed(r.craftTime / 60f, 2) + StatUnit.seconds.localized()).padLeft(6f).padRight(12f);
 
                         if(r.inputPower() != 0f) {
                             row.add("[accent]" + Iconc.power + "[]" + r.inputPower() * 60f).padRight(12f);
-                            row.add("+").padRight(12f);
+                            //row.add("+").padRight(12f);
                         }
 
-                        row.add(Strings.autoFixed(r.craftTime / 60f, 2) + StatUnit.seconds.localized());
 
                     });
                 }, Styles.flatTogglet, () -> {

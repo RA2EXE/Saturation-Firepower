@@ -121,8 +121,8 @@ public class IonDrill extends BeamDrill{
             float nowSpeed = Mathf.lerp(1f, itemSpeedBoost, itemValid ? 1f : 0f);
             float drillTime = getDrillTime(lastItem);
 
-            boostWarmup = Mathf.lerpDelta(boostWarmup, nowSpeed, 0.1f);
-            //lastDrillSpeed = (targets.size * nowSpeed * timeScale) / drillTime * efficiency;
+            boostWarmup = itemValid ? Mathf.lerpDelta(boostWarmup, nowSpeed, 0.1f)
+            : 0f;
 
             lastDrillSpeed = 0f;
             for(var entry : oreTypes){
