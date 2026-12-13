@@ -173,8 +173,9 @@ public class SFSpaceUnits {
                 y = -13/4f;
                 shootY = 4;
                 rotateSpeed = 8f;
-                beamWidth = 1.3f;
+                beamWidth = 0.8f;
                 repairSpeed = 3f;
+                targetUnits = false;
                 targetBuildings = true;
                 bullet = new BulletType() {{
                     maxRange = 22*8;
@@ -185,8 +186,9 @@ public class SFSpaceUnits {
                 y = 25/4f;
                 shootY = 4;
                 rotateSpeed = 8f;
-                beamWidth = 1.3f;
+                beamWidth = 0.8f;
                 repairSpeed = 3f;
+                targetUnits = false;
                 targetBuildings = true;
                 bullet = new BulletType() {{
                     maxRange = 22*8;
@@ -213,8 +215,8 @@ public class SFSpaceUnits {
 
             moveSound = Sounds.loopExtract;
             setEnginesMirror(
-                    new UnitEngine(30/4f,-27/4f, 2f, -45f),
-                    new UnitEngine(30/4f,28/4f,2f,45));
+                    new UnitEngine(30/4f,-27/4f, 2.3f, -45f),
+                    new UnitEngine(30/4f,28/4f,2.3f,45));
             abilities.add(new MoveEffectAbility(0f, -7f, Pal.sapBulletBack, Fx.missileTrailShort, 4f){{
                 interval = 10;
                 teamColor = true;
@@ -359,6 +361,7 @@ public class SFSpaceUnits {
             mirror = false;
 
             shootY = 2;
+            shootSound = Sounds.shootSublimate;
             bullet = new BasicBulletType(8, 100){{
                 lifetime = 36;
                 trailColor = backColor = SFColor.tayrDark;
@@ -448,7 +451,7 @@ public class SFSpaceUnits {
             speed = 2;
             drag = 0.04f;
             accel = 0.05f;
-            rotateSpeed = 5;
+            rotateSpeed = 3;
 
             hitSize = 30;
             health = 1500;
@@ -463,11 +466,8 @@ public class SFSpaceUnits {
             weapons.add(copyRotate(spaceCan1,0,-6,0));
         }};
 
-        ship12 = new UnitType("bifurca"){{
-            constructor = UnitTypes.flare.constructor;
-            outlineColor = SFColor.darkOutline;
-            flying = true;
-            lowAltitude = true;
+        ship12 = new SpaceUnitType("bifurca"){{
+            healStayTime = 15 *60f;
             faceTarget = true;
 
             speed = 1;
@@ -486,18 +486,51 @@ public class SFSpaceUnits {
                     new UnitEngine(55/4f, -152/4f-2, 3f, -90f),
                     new UnitEngine(80/4f, -133/4f-2, 3f, -90f));
             weapons.addAll(
+                    new Weapon(name("bifurca-mine")){{
+                        x = shootY = 0;
+                        shoot = new ShootBarrel(){{
+                            barrels = new float[]{
+                                    35/4f,155/4f,0,
+                                    -35/4f,155/4f,0,
+                                    -55/4f,150/4f,0,
+                                    55/4f,150/4f,0
+                            };
+                            shots = 2;
+                            shotDelay = 20;
+                        }};
+
+                        reload = 160;
+                        shootCone = 10;
+                        shootSound = Sounds.shootMissilePlasma;
+                        bullet = new MissileBulletType(4,220){{
+                            splashDamage = 120;
+                            splashDamageRadius = 60;
+                            lifetime = 70f;
+                            width = 10;
+                            height = 40;
+                            homingDelay = 35;
+
+                            frontColor = hitColor = SFColor.tayrLight;
+                            backColor = trailColor = SFColor.tayrDark;
+                            trailEffect = Fx.none;
+                            trailLength = 16;
+                            trailWidth = 2;
+
+                            shootEffect = Fx.shootBigColor;
+                            hitSound = Sounds.explosionQuad;
+                            hitEffect = new WrapEffect(Fx.dynamicSpikes,hitColor,splashDamageRadius);
+                            despawnEffect = Fx.titanExplosionSmall;
+                        }};
+                    }},
                     copyMirror(spaceGun,45/4f,25/4f),
                     copyMirror(spaceGun,-53/4f,-60/4f),
                     copy(spaceMount,0,-12f)
             );
         }};
 
-        ship13 = new UnitType("cinnabar"){{
-            constructor = UnitTypes.flare.constructor;
-            outlineColor = SFColor.darkOutline;
-            flying = true;
-            lowAltitude = true;
-            faceTarget = false;
+        ship13 = new SpaceUnitType("cinnabar"){{
+            healStayTime = 30 *60f;
+
             speed = 0.5f;
             drag = 0.04f;
             accel = 0.05f;
@@ -505,7 +538,8 @@ public class SFSpaceUnits {
             hitSize = 55;
             health = 1500;
             armor = 14;
-            lightRadius = 60;
+
+            lightRadius = hitSize * 1.5f;
             engineSize = 0;
             setEnginesMirror(
                     new UnitEngine(108/4f, -169/4f-2, 4f, -90f),

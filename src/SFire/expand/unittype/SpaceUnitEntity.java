@@ -1,23 +1,11 @@
 package SFire.expand.unittype;
 
 import arc.util.Time;
-import mindustry.gen.EntityMapping;
+import arc.util.io.Reads;
+import arc.util.io.Writes;
 import mindustry.gen.UnitEntity;
 
 public class SpaceUnitEntity extends UnitEntity {
-
-    /*
-    public static final int classId = EntityMapping.register("sfire-mod",SpaceUnitEntity::new);
-
-    public static SpaceUnitEntity create(){
-        return new SpaceUnitEntity();
-    }
-    @Override
-    public int classId(){
-        return classId;
-    }
-    */
-
 
     @Override
     public int classId() {
@@ -25,13 +13,14 @@ public class SpaceUnitEntity extends UnitEntity {
     }
 
     //堵漏有效时间，治疗时重置
-    public float healStayTime = 3 * 60f;
+    public float stayTime = SpaceUnitType.healStayTime;
     public float healTimer;
-    //堵漏过后每秒扣血百分比1:100%
-    public float healDownPercent = 0.01f;
+    //堵漏过后每秒扣血百分比1 = 100%
+    public float healDownPercent = 0.1f;
     //记忆装甲：受击临时提高护甲、一段时间后恢复，期间锁定堵漏CD
     //？可能得换成ability
     //public boolean memoryArmor = false;
+
 
     @Override
     public void update() {
@@ -39,10 +28,10 @@ public class SpaceUnitEntity extends UnitEntity {
             healTimer = 0f;
             return;
         }
-        healTimer += Time.delta / 60f;
+        healTimer += Time.delta;
 
-        if (healTimer < healStayTime) return;
-        health -= maxHealth * healDownPercent / 100f / 60f * Time.delta;
+        if (healTimer >= stayTime) health -= maxHealth * healDownPercent / 60f * Time.delta;
+
         if (health <= 0f) {
             health = 0f;
             kill();
@@ -52,5 +41,6 @@ public class SpaceUnitEntity extends UnitEntity {
     @Override
     public void heal(float amount) {
         healTimer = 0f;
+        super.heal(amount);
     }
 }
