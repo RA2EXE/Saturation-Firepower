@@ -15,9 +15,8 @@ public class EntityRegister {
         registerEntities();
     }
 
-    private static void registerEntities() {
-        put(SpaceUnitEntity.class, SpaceUnitEntity::new);
-
+    public static void registerEntities() {
+        put(SpaceUnitEntity.class, SpaceUnitEntity::create);
     }
 
     public static <T extends Entityc> void put(Class<T> c, Prov<T> prov) {

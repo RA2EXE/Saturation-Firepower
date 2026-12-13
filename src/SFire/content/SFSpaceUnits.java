@@ -57,10 +57,6 @@ public class SFSpaceUnits {
         return n;
     }
 
-    static {
-        EntityMapping.nameMap.put(SFireMod.name("arma"), SpaceUnitEntity::new);
-    }
-
     public static UnitType
         rat, cox,
         drift, ionize, synthesizer,
@@ -443,11 +439,6 @@ public class SFSpaceUnits {
         }};
 
         ship11 = new SpaceUnitType("arma"){{
-            constructor = SpaceUnitEntity::new;
-
-            flying = true;
-            lowAltitude = true;
-            faceTarget = false;
             speed = 2;
             drag = 0.04f;
             accel = 0.05f;

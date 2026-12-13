@@ -24,6 +24,8 @@ public class SpaceUnitEntity extends UnitEntity {
 
     @Override
     public void update() {
+        super.update();//气笑了我是傻逼给这茬忘了,这个和type里面的update不一样
+
         if (health >= maxHealth) {
             healTimer = 0f;
             return;
@@ -38,9 +40,27 @@ public class SpaceUnitEntity extends UnitEntity {
         }
     }
 
+    public static SpaceUnitEntity create(){
+        return new SpaceUnitEntity();
+    }
+
     @Override
     public void heal(float amount) {
         healTimer = 0f;
         super.heal(amount);
     }
+
+    @Override
+    public void write(Writes write) {
+        super.write(write);
+        write.f(healTimer);
+    }
+
+    @Override
+    public void read(Reads read){
+        super.read(read);
+        healTimer = read.f();
+    }
+
+
 }

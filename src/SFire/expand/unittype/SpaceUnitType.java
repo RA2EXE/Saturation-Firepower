@@ -16,7 +16,11 @@ public class SpaceUnitType extends UnitType {
         outlineColor = SFColor.darkOutline;
         envEnabled = Env.any;
         //envEnabled = Env.space;
+
+        flying = true;
         wobble = false;
+        lowAltitude = true;
+        faceTarget = false;
     }
 
     @Override
