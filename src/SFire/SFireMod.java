@@ -9,9 +9,8 @@ import mindustry.game.EventType;
 import mindustry.mod.*;
 
 public class SFireMod extends Mod {
-    public SFireMod() {
-        //Events.on(EventType.ContentInitEvent.class, e -> {});
-    }
+    public SFireMod() {}
+
     public static String ModName = "sfire-mod";
     public static String name(String add){
         return ModName + "-" + add;
