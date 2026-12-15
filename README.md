@@ -1,6 +1,7 @@
 # 饱和火力 - 泰伯利亚之日
 # Saturation Firepower - Tiberia'sun
-![logo.png](assets%2Fsprites-override%2Fui%2Flogo.png)
+<img width="1395" height="824" alt="preview-HD" src="https://github.com/user-attachments/assets/0bfaf508-87fe-400c-84f0-5bd271821248" />
+
 # Warning
 > this mod changed some of serpulo content, dedicated to creating an independent gaming experience and does not encourage loading anyother content-heavy mods while playing
 # Prepare to publish
