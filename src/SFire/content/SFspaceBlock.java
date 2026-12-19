@@ -1,17 +1,9 @@
 package SFire.content;
 
-import SFire.expand.blocks.power.FusionGenerator;
-import SFire.expand.blocks.power.GasTurbineGenerator;
-import SFire.expand.blocks.power.SolarArray;
-import SFire.expand.blocks.produce.BeamCrusher;
-import SFire.expand.blocks.produce.Formula;
-import SFire.expand.blocks.produce.IonDrill;
-import SFire.expand.blocks.produce.MutilCrafter;
-import SFire.expand.blocks.transportation.GasTank;
-import SFire.expand.blocks.transportation.OmniBridge;
-import SFire.expand.blocks.transportation.OmniLiquidBridge;
-import SFire.expand.blocks.transportation.SpaceCore;
-import SFire.expand.blocks.units.SpaceFactory;
+import SFire.expand.blocks.power.*;
+import SFire.expand.blocks.produce.*;
+import SFire.expand.blocks.transportation.*;
+import SFire.expand.blocks.units.*;
 import arc.graphics.Color;
 import arc.math.Interp;
 import arc.math.Mathf;
@@ -51,7 +43,7 @@ public class SFspaceBlock {
     ozoDrill, ionDrill, wallCrusher, metalCrusher,
     //crafter
     vacuumFurnace, inductionMelter, irradiatedRefiner, arcSynthesizer, phasesConverter,
-    electrolyzer, gravityAssembler, ionPlanter, spectrumWaver,
+    electrolyzer, chargerSyn, gravityAssembler, ionPlanter, spectrumWaver,
     //power
     oxiGenerator, chemGenerator, solarArray, rtgChamber,
     fusionReactor,
@@ -273,6 +265,7 @@ public class SFspaceBlock {
             powerProduction = 160/60f;
             itemDuration = 220;
             consume(new ConsumeItemRadioactive(1));
+            itemDurationMultipliers.put(SFItems.fermium, 2);
             outputLiquid = new LiquidStack(Liquids.nitrogen,0.2f);
             drawer = new DrawMulti(new DrawDefault(),new DrawWarmupRegion());
         }};
@@ -600,6 +593,22 @@ public class SFspaceBlock {
                     }}
             );
         }};
+        chargerSyn = new GenericCrafter("charger-synthesizer") {{
+            size = 3;
+            health = 2000;
+            armor = 16;
+            requirements(Category.crafting, with(Items.thorium,260, Items.silicon,160, SFItems.waveSteel,220, SFItems.strontium,160));
+            hasPower = hasItems = hasLiquids = true;
+            itemCapacity = 15;
+            liquidCapacity = 60;
+
+            craftTime = 32;
+            outputItem = new ItemStack(SFItems.clusBomb, 4);
+            consumePower(4f);
+            consumeItem(Items.graphite, 4);
+            consumeLiquids(LiquidStack.with(Liquids.nitrogen,20/60f, SFLiquids.mixGas,1));
+            drawer = new DrawMulti(new DrawDefault(), new DrawLiquidRegion(SFLiquids.mixGas), new DrawLiquidRegion(Liquids.nitrogen){{suffix="-liquid2";}});
+        }};
         gravityAssembler = new MutilCrafter("zero-gravity-assembler") {{
             size = 4;
             health = 1400;
@@ -809,8 +818,8 @@ public class SFspaceBlock {
             consumePower(2.5f);
             plans = Seq.with(
                     new UnitPlan(SFSpaceUnits.drift, 15 *60, with(SFItems.chromium,45, Items.titanium,50, Items.silicon,60)),
-                    new UnitPlan(SFSpaceUnits.ionize, 20 *60, with(SFItems.rubidium,45, Items.titanium,50, Items.silicon,60))
-                    //new UnitPlan(SFSpaceUnits.),
+                    new UnitPlan(SFSpaceUnits.ionize, 20 *60, with(SFItems.rubidium,45, Items.titanium,50, Items.silicon,60)),
+                    new UnitPlan(SFSpaceUnits.replacer, 45 *60, with(Items.titanium,80, SFItems.nanoCore,60, Items.silicon,110))
 
             );
         }};
@@ -827,17 +836,44 @@ public class SFspaceBlock {
             consumeLiquid(Liquids.ozone,20 /60f);
             //consumeLiquid(SFLiquids.mixGas,30 /60f);
 
-            plans.add(
+            plans.addAll(
                     new SpacePlan(SFSpaceUnits.ship11, 55 * 60,
                             Seq.with(),0)
-                            .withItems(ItemStack.with(Items.silicon,120, Items.titanium,200, SFItems.strontium,90)),
+                            .withItems(ItemStack.with(Items.silicon,100, Items.titanium,200, SFItems.strontium,90)),
+
+                    new SpacePlan(SFSpaceUnits.ship21, 50 * 60,
+                            Seq.with(),0)
+                            .withItems(ItemStack.with(Items.silicon,100, Items.titanium,170, SFItems.rubidium,110)),
+
+                    new SpacePlan(SFSpaceUnits.ship31, 60 * 60,
+                            Seq.with(),0)
+                            .withItems(ItemStack.with(Items.silicon,110, Items.thorium,160, SFItems.strontium,150)),
+
+                    new SpacePlan(SFSpaceUnits.ship41, 55 * 60,
+                            Seq.with(),0)
+                            .withItems(ItemStack.with(Items.silicon,130, Items.thorium,170, SFItems.clusBomb,110)),
+
                     new SpacePlan(SFSpaceUnits.ship12, 80 * 60,
                             Seq.with(new PayloadStack(SFSpaceUnits.ship11,1)),1)
-                            .withItems(ItemStack.with(SFItems.nanoCore, 60)),
+                            .withItems(ItemStack.with(Items.silicon,220, Items.thorium,180, SFItems.waveSteel,160, SFItems.clusBomb,80)),
+                    /*
+                    new SpacePlan(SFSpaceUnits.ship22, 75 * 60,
+                            Seq.with(new PayloadStack(SFSpaceUnits.ship21,1)),1)
+                            .withItems(ItemStack.with(Items.silicon,200, SFItems.siliSteel,160, SFItems.tayrAlloy,90)),
+
+                    */
                     new SpacePlan(SFSpaceUnits.ship13, 110 * 60,
-                            Seq.with(new PayloadStack(SFSpaceUnits.ship11,1)),2)
-                            .withItems(ItemStack.with(Items.titanium, 20))
-            );
+                            Seq.with(new PayloadStack(SFSpaceUnits.ship12,1)),2)
+                            .withItems(ItemStack.with(Items.silicon,300, SFItems.leipAlloy,160, SFItems.tayrAlloy,120, SFItems.lens,90))
+                   /* new SpacePlan(SFSpaceUnits.ship23, 100 * 60,
+                            Seq.with(new PayloadStack(SFSpaceUnits.ship22,1)),2)
+                            .withItems(ItemStack.with(Items.silicon,330, SFItems.fermium,220, SFItems.leipAlloy,130))
+                    */
+
+
+
+
+                    );
             droneType = SFSpaceUnits.synthesizer;
         }};
         dockingStation = new UnitAssemblerModule("docking-station") {{

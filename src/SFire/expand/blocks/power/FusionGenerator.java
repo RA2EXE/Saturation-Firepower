@@ -1,5 +1,6 @@
 package SFire.expand.blocks.power;
 
+import SFire.content.SFSounds;
 import arc.*;
 import arc.graphics.g2d.*;
 import arc.math.*;
@@ -36,6 +37,10 @@ public class FusionGenerator extends ImpactReactor{
             build.idx = i;
         });
 
+        ambientSound = SFSounds.loopFusion;
+        ambientSoundVolume = 1.5f;
+        emitLight = true;
+        lightRadius = 200f;
         //drawer = new DrawMulti(一些基础的draw, new FusionDrawer());
     }
 

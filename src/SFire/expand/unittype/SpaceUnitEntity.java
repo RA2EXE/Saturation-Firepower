@@ -13,14 +13,18 @@ public class SpaceUnitEntity extends UnitEntity {
     }
 
     //堵漏有效时间，治疗时重置
-    public float stayTime = SpaceUnitType.healStayTime;
+    //public static float stayTime = 60 *60f;
     public float healTimer;
-    //堵漏过后每秒扣血百分比1 = 100%
+    //堵漏过后每秒扣最大生命值的百分比1 = 100%
     public float healDownPercent = 0.1f;
+
     //记忆装甲：受击临时提高护甲、一段时间后恢复，期间锁定堵漏CD
     //？可能得换成ability
     //public boolean memoryArmor = false;
 
+    public float stayTime() {
+        return type instanceof SpaceUnitType spaceType ? spaceType.stayTime : 0f;
+    }
 
     @Override
     public void update() {
@@ -32,7 +36,8 @@ public class SpaceUnitEntity extends UnitEntity {
         }
         healTimer += Time.delta;
 
-        if (healTimer >= stayTime) health -= maxHealth * healDownPercent / 60f * Time.delta;
+        float stay = stayTime();
+        if (stay > 0f && healTimer >= stay) health -= maxHealth * healDownPercent / 60f * Time.delta;
 
         if (health <= 0f) {
             health = 0f;

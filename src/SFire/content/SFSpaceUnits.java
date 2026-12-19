@@ -3,11 +3,15 @@ package SFire.content;
 import SFire.SFireMod;
 import SFire.expand.unittype.*;
 import arc.graphics.Color;
+import arc.graphics.g2d.Lines;
 import arc.math.Interp;
+import arc.math.geom.Vec2;
 import mindustry.ai.UnitCommand;
 import mindustry.ai.types.*;
 import mindustry.content.Fx;
+import mindustry.content.StatusEffects;
 import mindustry.content.UnitTypes;
+import mindustry.entities.Effect;
 import mindustry.entities.abilities.*;
 import mindustry.entities.bullet.*;
 import mindustry.entities.effect.*;
@@ -15,6 +19,7 @@ import mindustry.entities.part.*;
 import mindustry.entities.pattern.*;
 import mindustry.gen.EntityMapping;
 import mindustry.gen.Sounds;
+import mindustry.graphics.Drawf;
 import mindustry.graphics.Layer;
 import mindustry.graphics.Pal;
 import mindustry.type.UnitType;
@@ -24,6 +29,8 @@ import mindustry.type.weapons.PointDefenseWeapon;
 import mindustry.type.weapons.RepairBeamWeapon;
 
 import static SFire.SFireMod.name;
+import static arc.graphics.g2d.Draw.color;
+import static arc.graphics.g2d.Lines.stroke;
 
 public class SFSpaceUnits {
 
@@ -59,7 +66,7 @@ public class SFSpaceUnits {
 
     public static UnitType
         rat, cox,
-        drift, ionize, synthesizer,
+        drift, ionize, synthesizer, replacer,
         ship11, ship12, ship13,
         ship21, ship22, ship23,
         ship31, ship32, ship33,
@@ -345,7 +352,66 @@ public class SFSpaceUnits {
                 beamWidth = 0.6f;
                 repairSpeed = 1.5f;
                 bullet = new BulletType() {{
-                    maxRange = 8*10;
+                    maxRange = 8*13;
+                }};
+            }});
+        }};
+        replacer = new UnitType("replacer") {{
+            constructor = UnitTypes.oct.constructor;
+            outlineColor = SFColor.darkOutline;
+            health = 2200;
+            armor = 12;
+            flying = true;
+            aiController = FlyingFollowAI::new;
+
+            drag = 0.03f;
+            accel = 0.04f;
+            speed = 16 /7.5f;
+            rotateSpeed = 8f;
+
+            hitSize = 24;
+            payloadCapacity = 0f;
+            itemCapacity = 0;
+            isEnemy = false;
+            lowAltitude = true;
+
+            setEnginesMirror(
+                    new UnitEngine(49/4f, 31/4f, 2.3f, 45),
+                    new UnitEngine(-56/4f, -37/4f, 2.8f, 225),
+                    new UnitEngine(-35/4f, -56/4f, 2.8f, 225));
+            engineSize = 0;
+
+            abilities.add(new EnergyFieldAbility(80, 120, 8*25) {{
+                healPercent = 1.5f;
+                effectRadius = 4;
+                y = 15/4f;
+                sectors = 3;
+                sectorRad = 0.2f;
+                sameTypeHealMult = 0.5f;
+                shootSound = Sounds.shootEnergyField;
+                hitEffect = new ParticleEffect() {{
+                    particles = 1;
+                    sizeFrom = 8;
+                    lifetime = 25;
+                    colorFrom = Pal.heal;
+                    colorTo = Pal.heal.cpy().a(0);
+                }};
+                damageEffect = Fx.chainLightning;
+                status = StatusEffects.shocked;
+                statusDuration = 60;
+                maxTargets = 8;
+            }});
+
+            weapons.add(new RepairBeamWeapon(name("replacer-heal")) {{
+                mirror = false;
+                x = 0;
+                y = 15/4f;
+                shootY = 0;
+                rotateSpeed = 10f;
+                beamWidth = 0.8f;
+                repairSpeed = 8f;
+                bullet = new BulletType() {{
+                    maxRange = 8 * 25;
                 }};
             }});
         }};
@@ -357,17 +423,30 @@ public class SFSpaceUnits {
             mirror = false;
 
             shootY = 2;
-            shootSound = Sounds.shootSublimate;
+            shootSound = Sounds.shootCleroi;
             bullet = new BasicBulletType(8, 100){{
                 lifetime = 36;
-                trailColor = backColor = SFColor.tayrDark;
-                frontColor = SFColor.tayrLight;
+                trailColor = backColor = SFColor.tayrLight;
+                frontColor = Color.white;
                 width = 12;
-                height = 6;
+                height = 8;
                 trailLength = 6;
-                trailWidth = 2;
+                trailWidth = 2.5f;
+
+                hitEffect = new ExplosionEffect(){{
+                    lifetime = 60;
+                    smokeColor = Pal.gray;
+                    smokeSize = 4.5f;
+                    smokes = 6;
+                    sparkColor = SFColor.tayrLight;
+                    sparkLen = 16;
+                    sparkStroke = 2f;
+                    sparks = 11;
+                    waveRad = 0;
+                }};
+                despawnEffect = Fx.none;
             }};
-        }};
+        }};//射程36
         Weapon spaceMount = new Weapon(name("space-mount")){{
             reload = 45;
             rotate = true;
@@ -392,9 +471,9 @@ public class SFSpaceUnits {
                 under = true;
                 progress = PartProgress.recoil;
             }});
-        }};
+        }};//射程36
         Weapon spaceGun = new Weapon(name("space-gun")){{
-            reload = 26 +3*5;
+            reload = 60 +3*5;
             rotate = true;
             rotateSpeed = 10;
             mirror = false;
@@ -406,7 +485,7 @@ public class SFSpaceUnits {
             shoot.shots = 6;
             shoot.shotDelay = 3;
             shootSound = Sounds.shootElude;
-            bullet = new LaserBoltBulletType(8,11){{
+            bullet = new LaserBoltBulletType(8,30){{
                 lifetime = 35;
                 backColor = hitColor = trailColor =  SFColor.tayrLight;
                 frontColor = Color.white;
@@ -421,7 +500,7 @@ public class SFSpaceUnits {
                 shootEffect = Fx.shootSmallColor;
                 smokeEffect = Fx.none;
             }};
-        }};
+        }};//射程35
         Weapon spacePoint = new PointDefenseWeapon(name("space-point")){{
             reload = 30;
             targetInterval = 20;
@@ -436,29 +515,260 @@ public class SFSpaceUnits {
                 hitColor = SFColor.tayrDark;
                 hitEffect = Fx.hitSquaresColor;
             }};
-        }};
+        }};//射程45
 
         ship11 = new SpaceUnitType("arma"){{
+            stayTime = 15 *60f;
             speed = 2;
             drag = 0.04f;
             accel = 0.05f;
             rotateSpeed = 3;
 
-            hitSize = 30;
-            health = 1500;
+            hitSize = 45;
+            health = 2500;
             armor = 14;
 
             lightRadius = hitSize * 1.5f;
-            engineOffset = 108/4f;
-            engineSize = 5.5f;
+            engineOffset = 26;
+            engineSize = 6.2f;
             setEnginesMirror(
-                    new UnitEngine(54/4f, -96/4f-2, 2f, -90f));
+                    new UnitEngine(13.75f, -25, 3f, -90f));
 
             weapons.add(copyRotate(spaceCan1,0,-6,0));
         }};
+        ship21 = new SpaceUnitType("piercer"){{
+            speed = 2.36f;
+            drag = 0.08f;
+            accel = 0.09f;
+            rotateSpeed = 4.5f;
+
+            hitSize = 40;
+            health = 2300;
+            armor = 8;
+
+            lightRadius = hitSize * 1.5f;
+            engineOffset = 13f;
+            engineSize = 10f;
+
+            circleTarget = faceTarget = true;
+            circleTargetRadius = 130f;
+            targetUnderBlocks = true;
+
+            weapons.add(copyRotRel(spaceCan1,0,-6,0,30),
+                    new Weapon(name("piercer-weapon")){{
+                        top = false;
+                        mirror = false;
+                        x = 0f;
+                        shootY = 43/4f;
+                        inaccuracy = 2;
+
+                        shootSound = Sounds.shootElude;
+                        rotate = false;
+                        reload = 60f;
+                        shootCone = 5;
+
+                        shoot = new ShootAlternate(26){{
+                            shotDelay = 6;
+                            shots = 4;
+                        }};
+                        bullet = new RailBulletType() {{
+                            hittable = false;
+                            damage = 65;
+                            pierce = false;
+                            //pointEffectSpace = 4;
+                            pierceDamageFactor = 1f;
+                            hitColor = SFColor.tayrDark;
+                            lineEffect = new Effect(20f, e -> {
+                                if(!(e.data instanceof Vec2 v)) return;
+
+                                color(e.color);
+                                stroke(e.fout() * 1.9f + 1.1f);
+
+                                e.scaled(14f, b -> {
+                                    stroke(b.fout() * 3f);
+                                    color(e.color);
+                                    Lines.line(e.x, e.y, v.x, v.y);
+                                });
+                            });
+                            endEffect = new Effect(14, e -> {
+                                color(e.color);
+                                Drawf.tri(e.x, e.y, e.fout() * 3f, 7f, e.rotation);
+                            });
+                            smokeEffect = Fx.none;
+                            hitEffect = new ParticleEffect() {{
+                                line = true;
+                                particles = 7;
+                                length = 48;
+                                lenTo = 16;
+                                strokeTo = 2;
+                                sizeInterp = Interp.slope;
+                                cone = 45;
+                                lifetime = 22;
+                                colorFrom = hitColor;
+                                colorTo = SFColor.tayrDark;
+                            }};
+                            status = StatusEffects.burning;
+                            statusDuration = 180;
+                            length = 120;
+                        }};
+                    }}
+            );
+        }};
+        ship31 = new SpaceUnitType("vagris"){{
+            stayTime = 18 *60f;
+            speed = 1.8f;
+            drag = 0.02f;
+            accel = 0.025f;
+            rotateSpeed = 2.4f;
+
+            hitSize = 40;
+            health = 3000;
+            armor = 22;
+
+            lightRadius = hitSize * 1.5f;
+            engineSize = 0;
+            setEnginesMirror(
+                    new UnitEngine(-10.5f, -27, 3f, -90f));
+
+            weapons.addAll(
+                    copyRotRel(spaceGun,-48/4f,9/4f,0,5),
+                    copyRotRel(spaceGun,48/4f,9/4f,0,5),
+                    copyRotRel(spaceGun,0,-75/4f,0,-10),
+                    new Weapon(name("space-missile")){{
+                        x = 0;
+                        y = -4f;
+                        mirror = false;
+                        rotate = true;
+                        rotateSpeed = 6f;
+                        reload = 260;
+                        shoot = new ShootAlternate(12){{shots=2;shotDelay=26;}};
+
+                        bullet = new MissileBulletType(6,120){{
+                            height = 24;
+                            width = 10;
+                            shrinkY = 0;
+
+                            lifetime = 40;
+                            frontColor = SFColor.tayrLight;
+                            backColor = trailColor = hitColor = SFColor.tayrDark;
+                            trailLength = 8;
+                            trailWidth = 3;
+
+                            splashDamage = 220;
+                            splashDamageRadius = 50;
+                            followAimSpeed = 4;
+
+                            hitSound = SFSounds.explosionbig;
+                            hitSoundVolume = 3;
+                            hitShake = 8;
+
+                            despawnEffect =  hitEffect = new ExplosionEffect(){{
+                                lifetime = 90;
+                                smokeColor = Pal.gray;
+                                smokeSize = 8f;
+                                smokes = 8;
+                                sparkColor = SFColor.tayrDark;
+                                sparkRad = splashDamageRadius*1.5f;
+                                sparkLen = 16;
+                                sparkStroke = 2f;
+                                sparks = 11;
+                                waveRad = splashDamageRadius*1.3f;
+                                waveStroke = 6;
+                                waveLife = 30;
+                                waveColor = SFColor.tayrDark;
+                            }};
+
+                            shootEffect = Fx.shootBigColor;
+                        }};
+                    }}
+            );
+        }};
+        ship41 = new SpaceUnitType("shatter"){{
+            stayTime = 15 *60f;
+            speed = 2;
+            drag = 0.04f;
+            accel = 0.05f;
+            rotateSpeed = 3;
+
+            hitSize = 45;
+            health = 2800;
+            armor = 14;
+
+            lightRadius = hitSize * 1.5f;
+            engineOffset = 32;
+            engineSize = 9f;
+            setEnginesMirror(
+                    new UnitEngine(-18, -30, 3f, -90f));
+
+            weapons.add(copyRotRel(spaceCan1,-4.5f,-6.75f,0,10),
+                    new Weapon(name("shatter-missile")){{
+                        x = 8;
+                        y = -4;
+                        mirror = false;
+                        shoot = new ShootBarrel(){{
+                            barrels = new float[]{
+                                    0,0,-45,
+                                    0,24,-45
+                            };
+                            shots = 2;
+                            shotDelay = 30;
+                        }};
+                        rotate = false;
+                        shootCone = 360;
+
+                        shootSound = Sounds.shootMissileShort;
+                        inaccuracy = 10;
+                        reload = 400;
+
+
+                        bullet = new MissileBulletType(8,260, "sfire-mod-missile1"){{
+                            lifetime = 35;
+                            width = 16;
+                            height = 56;
+                            shrinkY = 0;
+                            frontColor = SFColor.missileGray;
+                            backColor = trailColor = hitColor = SFColor.tayrLight;
+                            trailLength = 30;
+                            trailWidth = 3;
+
+                            splashDamage = 220;
+                            splashDamageRadius = 50;
+                            homingDelay = 10;
+
+                            hitSound = Sounds.explosionTitan;
+                            hitSoundVolume = 5;
+                            hitShake = 7.5f;
+
+                            hitEffect = new ExplosionEffect(){{
+                                smokeColor = SFColor.tayrDark.cpy().a(0.8f);
+                                smokes = 6;
+                                smokeRad = 50;
+                                smokeSize = 8;
+                                lifetime = 120;
+                                sparks = 0;
+                                waveLife = 30;
+                                waveRad = 90;
+                                waveStroke = 8;
+                                waveColor = SFColor.tayrDark;
+                            }};
+                            despawnEffect = new ParticleEffect(){{
+                                particles = 26;
+                                length = 60;
+                                interp = Interp.pow10Out;
+                                sizeFrom = 13;
+                                sizeInterp = Interp.pow5In;
+                                lifetime = 125;
+                                colorFrom = SFColor.tayrDark;
+                                colorTo = SFColor.smoke.cpy().a(0.2f);
+                            }};
+                            shootEffect = Fx.shootBigColor;
+                            smokeEffect = Fx.shootSmokeMissileColor;
+                        }};
+                    }});
+        }};
 
         ship12 = new SpaceUnitType("bifurca"){{
-            healStayTime = 15 *60f;
+            stayTime = 36 *60f;
             faceTarget = true;
 
             speed = 1;
@@ -466,19 +776,20 @@ public class SFSpaceUnits {
             accel = 0.05f;
             rotateSpeed = 2;
 
-            hitSize = 48;
-            health = 1500;
-            armor = 14;
+            hitSize = 55;
+            health = 12000;
+            armor = 28;
 
-            lightRadius = hitSize * 1.5f;
-            engineOffset = 106/4f;
-            engineSize = 5f;
+            lightRadius = hitSize * 2f;
+                engineOffset = 106/4f;
+                engineSize = 5f;
             setEnginesMirror(
-                    new UnitEngine(55/4f, -152/4f-2, 3f, -90f),
-                    new UnitEngine(80/4f, -133/4f-2, 3f, -90f));
+                    new UnitEngine(55/4f, -152/4f-2, 3.3f, -90f),
+                    new UnitEngine(80/4f, -133/4f-2, 3.3f, -90f));
             weapons.addAll(
                     new Weapon(name("bifurca-mine")){{
                         x = shootY = 0;
+                        rotate = false;
                         shoot = new ShootBarrel(){{
                             barrels = new float[]{
                                     35/4f,155/4f,0,
@@ -491,19 +802,28 @@ public class SFSpaceUnits {
                         }};
 
                         reload = 160;
-                        shootCone = 10;
+                        shootCone = 30;
                         shootSound = Sounds.shootMissilePlasma;
                         bullet = new MissileBulletType(4,220){{
                             splashDamage = 120;
                             splashDamageRadius = 60;
-                            lifetime = 70f;
+                            accel = 0.5f;
+                            lifetime = 27f;
                             width = 10;
                             height = 40;
-                            homingDelay = 35;
+                            homingDelay = 10;
 
-                            frontColor = hitColor = SFColor.tayrLight;
-                            backColor = trailColor = SFColor.tayrDark;
-                            trailEffect = Fx.none;
+                            frontColor = SFColor.tayrLight;
+                            backColor = trailColor = hitColor = SFColor.tayrDark;
+                            trailInterval = 3;
+                            trailEffect = new WaveEffect(){{
+                                sides = 4;
+                                colorFrom = backColor;
+                                lifetime = 20;
+                                sizeTo = 24;
+                                strokeFrom = 3;
+                                interp = Interp.slope;
+                            }};
                             trailLength = 16;
                             trailWidth = 2;
 
@@ -514,23 +834,22 @@ public class SFSpaceUnits {
                         }};
                     }},
                     copyMirror(spaceGun,45/4f,25/4f),
-                    copyMirror(spaceGun,-53/4f,-60/4f),
-                    copy(spaceMount,0,-12f)
+                    copyMirror(spaceGun,-53/4f,-60/4f)
             );
         }};
 
         ship13 = new SpaceUnitType("cinnabar"){{
-            healStayTime = 30 *60f;
+            stayTime = 70 *60f;
 
             speed = 0.5f;
             drag = 0.04f;
             accel = 0.05f;
             rotateSpeed = 1;
-            hitSize = 55;
-            health = 1500;
-            armor = 14;
+            hitSize = 65;
+            health = 48000;
+            armor = 60;
 
-            lightRadius = hitSize * 1.5f;
+            lightRadius = hitSize * 2.5f;
             engineSize = 0;
             setEnginesMirror(
                     new UnitEngine(108/4f, -169/4f-2, 4f, -90f),
@@ -538,7 +857,7 @@ public class SFSpaceUnits {
                     new UnitEngine(46/4f, -218/4f-2, 4f, -90f));
             weapons.addAll(
                     new Weapon(name("cinnabar-laser")){{
-                        reload = 140;
+                        reload = 260;
                         x = 0;
                         y = 66/4f;
                         shootY = 30/4f;
@@ -548,8 +867,9 @@ public class SFSpaceUnits {
                         mirror = false;
                         shootSound = SFSounds.shortLaser;
                         shootSoundVolume = 5;
+                        shoot.shots = 3;
                         bullet = new RailBulletType() {{
-                            damage = 500f;
+                            damage = 200f;
                             length = 60 * 8f;
                             smokeEffect = Fx.smokeCloud;
                             shootEffect = new ParticleEffect() {{
@@ -568,7 +888,7 @@ public class SFSpaceUnits {
                         }};
                     }},
                     new Weapon(name("cinnabar-laser")){{
-                        reload = 140;
+                        reload = 300;
                         x = 0;
                         y = -133/4f;
                         shootY = 30/4f;
@@ -578,8 +898,9 @@ public class SFSpaceUnits {
                         mirror = false;
                         shootSound = SFSounds.shortLaser;
                         shootSoundVolume = 5;
+                        shoot.shots = 3;
                         bullet = new RailBulletType() {{
-                            damage = 500f;
+                            damage = 220f;
                             length = 60 * 8f;
                             smokeEffect = Fx.smokeCloud;
                             shootEffect = new ParticleEffect() {{

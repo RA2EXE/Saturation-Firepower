@@ -13,7 +13,7 @@ public class SFSounds {
         public static Sound
         flying, hugeExplosion, missileX, lancer, shortLaser, shootDingdaer,
 
-    boom, explosionbig, release, laser
+    boom, explosionbig, release, laser, loopFusion
 
                 ;
 
